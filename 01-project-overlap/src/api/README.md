@@ -1,0 +1,1 @@
+`projectApi.ts` هو الحد الفاصل بين واجهة المستخدم ومصدر البيانات. تعرض الواجهة شكل `ProjectApi` المستقل عن النقل؛ وعند ضبط `VITE_API_BASE_URL` يُستخدم موائم HTTP، وإلا تُستخدم بيانات العرض المحلية. يبقى عقد JSON المرجعي في `src/features/projects/types.ts`، وتفاصيل endpoints في README الجذري.

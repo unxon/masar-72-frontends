@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Spaces — مساحات عملك</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#home" aria-label="Spaces، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">spaces<span>.</span><small>مساحاتك، بطريقتك</small></span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="switcher-avatar">ن</span><span class="switcher-copy"><b>نواة للاستوديو</b><small>مساحة المؤسسة</small></span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </div>
+      <p class="nav-caption">مساحة العمل</p>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#home" aria-current="page"><span class="nav-icon">▦</span>نظرة عامة</a>
+        <a class="nav-link" href="#spaces"><span class="nav-icon">▧</span>كل المساحات <span class="nav-count" id="nav-space-count">—</span></a>
+        <a class="nav-link" href="#saved"><span class="nav-icon">☆</span>المحفوظة</a>
+        <a class="nav-link" href="#activity"><span class="nav-icon">◷</span>النشاط</a>
+      </nav>
+      <div class="sidebar-section-head"><p class="nav-caption">مساحاتك</p><button class="icon-button tiny" id="sidebar-add" type="button" aria-label="إنشاء مساحة جديدة" title="إنشاء مساحة">＋</button></div>
+      <nav class="space-nav" id="space-nav" aria-label="مساحاتك"></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-spark">✳</span><b>كل فريق له مساحته</b><p>نظّم المشاريع والأشخاص في مكان واحد، بخطوات بسيطة.</p><button id="help-btn" type="button">تعرّف على Spaces <span>←</span></button></div>
+        <button class="profile-button" type="button" aria-label="الحساب الشخصي"><span class="profile-avatar">ر</span><span><b>ريم الحربي</b><small>مديرة مساحة العمل</small></span><span class="profile-dots">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>مساحة العمل</span><span class="crumb-sep">/</span><b>نظرة عامة</b></div>
+        <div class="topbar-actions"><span class="demo-pill"><i></i>بيانات تجريبية</span><button class="icon-button notification-button" type="button" aria-label="الإشعارات التجريبية" title="الإشعارات"><span>♧</span><i class="notification-dot"></i></button><span class="top-avatar">ر</span></div>
+      </header>
+
+      <section class="welcome-row" aria-labelledby="welcome-title">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span>الأربعاء، ١٨ يونيو ٢٠٢5</p><h1 id="welcome-title">مساحات عملك، <em>بلمحة واحدة.</em></h1><p class="welcome-subtitle">كل مشروع وفريق ومحادثة في مكانها الصحيح.</p></div>
+        <button class="primary-button" id="create-space" type="button"><span aria-hidden="true">＋</span> أنشئ مساحة</button>
+      </section>
+
+      <section class="stats-grid" aria-label="ملخص مساحة العمل">
+        <article class="stat-card"><span class="stat-icon stat-icon-green">▧</span><div><span class="stat-label">إجمالي المساحات</span><strong id="stat-total">—</strong></div><span class="stat-note">في مساحة العمل</span></article>
+        <article class="stat-card"><span class="stat-icon stat-icon-lilac">♙</span><div><span class="stat-label">أعضاء الفرق</span><strong id="stat-members">—</strong></div><span class="stat-note"><i class="status-dot"></i> موزّعون على الفرق</span></article>
+        <article class="stat-card"><span class="stat-icon stat-icon-peach">◷</span><div><span class="stat-label">نشاط هذا الأسبوع</span><strong>٢٤</strong></div><span class="stat-note positive-note">↑ ١٨٪ عن الأسبوع الماضي</span></article>
+        <article class="stat-card highlight-stat"><span class="stat-icon stat-icon-dark">✳</span><div><span class="stat-label">المساحات النشطة</span><strong id="stat-active">—</strong></div><span class="stat-note">من إجمالي المساحات</span></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="spaces-panel" id="spaces">
+          <div class="section-heading"><div><div class="title-with-mark"><span class="section-mark"></span><h2>مساحاتك</h2><span class="heading-count" id="spaces-count">—</span></div><p>مساحات منظّمة لكل ما يعمل عليه فريقك.</p></div><button class="text-button" id="view-all" type="button">عرض الكل <span>←</span></button></div>
+          <div class="toolbar">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="ابحث عن مساحة..." autocomplete="off" aria-label="ابحث عن مساحة"></label>
+            <div class="filter-tabs" role="group" aria-label="تصفية المساحات"><button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">الكل</button><button class="filter-tab" type="button" data-filter="team" aria-pressed="false">فرق</button><button class="filter-tab" type="button" data-filter="project" aria-pressed="false">مشاريع</button><button class="filter-tab" type="button" data-filter="personal" aria-pressed="false">شخصية</button></div>
+          </div>
+          <div id="spaces-list" class="spaces-list" aria-live="polite" aria-busy="false"></div>
+          <div class="empty-state" id="empty-state" hidden><span class="empty-orbit">⌕</span><h3>ما لقينا مساحة بهذا الاسم</h3><p>جرّب كلمة مختلفة أو أزل الفلتر الحالي.</p><button class="secondary-button" id="clear-filters" type="button">عرض كل المساحات</button></div>
+          <div class="error-state" id="error-state" hidden role="alert"><b>تعذّر تحميل المساحات</b><p id="error-message">حدث خطأ غير متوقع.</p><button class="secondary-button" id="retry-load" type="button">حاول مجددًا</button></div>
+          <button class="create-inline" id="create-inline" type="button"><span>＋</span><b>ابدأ مساحة جديدة</b><small>اختر اسمًا وفئة، وأضف فريقك لاحقًا.</small></button>
+        </div>
+
+        <aside class="right-rail">
+          <section class="activity-card" id="activity">
+            <div class="rail-heading"><div><span class="rail-kicker">ما الجديد</span><h2>نبض المساحات</h2></div><button class="more-button" type="button" aria-label="المزيد من النشاط">···</button></div>
+            <div class="activity-list">
+              <article class="activity-item"><span class="activity-avatar avatar-coral">م</span><div><p><b>مازن العتيبي</b> أضاف ملفًا إلى</p><a href="#spaces" data-open-space="sp-aurora">مشروع أفق</a><time>منذ ١٢ دقيقة</time></div></article>
+              <article class="activity-item"><span class="activity-avatar avatar-violet">ل</span><div><p><b>لينا فهد</b> انضمّت إلى</p><a href="#spaces" data-open-space="sp-brand">هوية العلامة</a><time>منذ ساعة</time></div></article>
+              <article class="activity-item"><span class="activity-avatar avatar-olive">ع</span><div><p><b>عمر ناصر</b> حدّث مساحة</p><a href="#spaces" data-open-space="sp-content">فريق المحتوى</a><time>منذ ٣ ساعات</time></div></article>
+            </div>
+            <button class="activity-link" id="activity-more" type="button">سجل النشاط الكامل <span>←</span></button>
+          </section>
+          <section class="favorites-card" id="saved"><div class="rail-heading"><div><span class="rail-kicker">وصول سريع</span><h2>المحفوظة <span>☆</span></h2></div></div><p>المساحات التي تضعها في المفضلة ستظهر هنا.</p><div id="favorites-list" class="favorites-list"></div></section>
+          <section class="tip-card"><span class="tip-icon">✦</span><div><b>تلميحة صغيرة</b><p>احفظ المساحات التي تزورها كثيرًا للوصول إليها بسرعة.</p></div><button type="button" class="tip-dismiss" aria-label="إخفاء التلميحة">×</button></section>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>Spaces <b>·</b> مساحة عمل نواة</span><span>واجهة تجريبية — كل البيانات محلية على هذا الجهاز</span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="create-dialog" aria-labelledby="create-title">
+    <form id="create-form" novalidate>
+      <div class="modal-top"><span class="modal-symbol">＋</span><button class="modal-close" type="button" data-close-dialog aria-label="إغلاق">×</button></div>
+      <p class="modal-eyebrow">مساحة جديدة تبدأ بفكرة</p><h2 id="create-title">أنشئ مساحة عمل</h2><p class="modal-description">امنح مشروعك أو فريقك مكانًا يجمع كل تفاصيله.</p>
+      <label class="field-label" for="space-name">اسم المساحة <span>*</span></label><input class="form-input" id="space-name" name="name" type="text" maxlength="50" required placeholder="مثال: إطلاق المنتج الجديد">
+      <label class="field-label" for="space-description">وصف مختصر <span class="optional">اختياري</span></label><textarea class="form-input form-textarea" id="space-description" name="description" maxlength="140" rows="3" placeholder="ما الذي سيعمل عليه الفريق هنا؟"></textarea>
+      <fieldset class="type-fieldset"><legend class="field-label">نوع المساحة</legend><div class="type-options"><label class="type-option"><input type="radio" name="type" value="team" checked><span class="type-card"><b>فريق</b><small>مساحة تعاون مستمرة</small></span></label><label class="type-option"><input type="radio" name="type" value="project"><span class="type-card"><b>مشروع</b><small>هدف محدد بإنجاز</small></span></label><label class="type-option"><input type="radio" name="type" value="personal"><span class="type-card"><b>شخصية</b><small>تنظيمك الخاص</small></span></label></div></fieldset>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="modal-actions"><button class="secondary-button" type="button" data-close-dialog>إلغاء</button><button class="primary-button" type="submit" id="submit-space">إنشاء المساحة <span>←</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="modal detail-modal" id="detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div><button class="modal-close detail-close" type="button" data-close-dialog aria-label="إغلاق">×</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

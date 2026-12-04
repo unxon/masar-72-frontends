@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">مسار</title>
+  <rect width="96" height="96" rx="24" fill="#167d78"/>
+  <path d="M30 27v42M47 18v60M64 31v34" stroke="#eef8f4" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="30" cy="27" r="5" fill="#dceee7"/>
+  <circle cx="47" cy="18" r="5" fill="#dceee7"/>
+  <circle cx="64" cy="31" r="5" fill="#dceee7"/>
+</svg>

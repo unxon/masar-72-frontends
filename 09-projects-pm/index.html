@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2b">
+  <meta name="description" content="لوحة إدارة محفظة المشاريع والتقدم والمهام والفرق والمواعيد — تجربة محاكاة محلية.">
+  <title>مِرساة | إدارة المشاريع</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#overview" aria-label="مرساة — الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>مِرساة</strong><small>إدارة المشاريع</small></span>
+      </a>
+      <div class="workspace-label">مساحة العمل <span class="workspace-dot"></span></div>
+      <nav class="primary-nav">
+        <a class="nav-link active" href="#overview" data-nav="overview"><span class="nav-icon">◫</span>نظرة عامة</a>
+        <a class="nav-link" href="#projects" data-nav="projects"><span class="nav-icon">▤</span>المشاريع <span class="nav-count" id="navProjectCount">0</span></a>
+        <a class="nav-link" href="#tasks" data-nav="tasks"><span class="nav-icon">☷</span>المهام</a>
+        <a class="nav-link" href="#team" data-nav="team"><span class="nav-icon">♧</span>الفِرق</a>
+        <a class="nav-link" href="#calendar" data-nav="calendar"><span class="nav-icon">▦</span>المواعيد</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-heading">المساحة الحالية</div>
+      <button class="workspace-switch" type="button" aria-label="مساحة عمل فريق التحول الرقمي">
+        <span class="workspace-avatar">ت</span><span class="workspace-meta"><b>فريق التحول الرقمي</b><small>المحفظة الرئيسية</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark">✳</span><b>إيقاع واضح، إنجاز أسرع</b><p>تابع التقدم، وحرّر العوائق قبل أن تصبح تأخيرًا.</p></div>
+      <div class="user-profile"><span class="profile-avatar">لم</span><span><b>ليان منصور</b><small>مديرة المحفظة</small></span><button type="button" class="more-button" aria-label="خيارات الحساب">•••</button></div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong id="breadcrumbCurrent">نظرة عامة</strong></div>
+        <div class="top-actions"><span class="sync-state"><i></i><span id="dataModeLabel">بيانات تجريبية</span></span><button class="icon-button notification-button" type="button" aria-label="الإشعارات التجريبية"><span>♧</span><i></i></button><span class="top-avatar" aria-hidden="true">لم</span></div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span>الخميس، ٣ ديسمبر ٢٠٢٦</p><h1>صباح الإنجاز، ليان <span class="wave">✳</span></h1><p class="heading-subtitle">هذه صورة محفظتك اليوم. إليك ما يتقدم وما يحتاج انتباهك.</p></div>
+        <button class="button button-primary" id="addProjectBtn" type="button"><span class="plus">＋</span> مشروع جديد</button>
+      </section>
+
+      <section class="metrics-grid" aria-label="مؤشرات المحفظة">
+        <article class="metric-card metric-total"><div class="metric-top"><span>إجمالي المشاريع</span><span class="metric-icon">▤</span></div><div class="metric-number-row"><strong id="metricTotal">—</strong><span class="metric-change positive">↑ ٢ <small>هذا الشهر</small></span></div><div class="metric-foot"><span>عبر ٤ فرق</span><span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>تسير حسب الخطة</span><span class="metric-icon mint">↗</span></div><div class="metric-number-row"><strong id="metricOnTrack">—</strong><span class="metric-change positive">+٨٪ <small>عن الشهر الماضي</small></span></div><div class="metric-foot"><span>معدل التقدم العام</span><span class="metric-inline-progress"><i id="overallProgressBar"></i></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>تحتاج انتباهًا</span><span class="metric-icon amber">◷</span></div><div class="metric-number-row"><strong id="metricAttention">—</strong><span class="metric-change warning">مراجعة مطلوبة</span></div><div class="metric-foot"><span>مشروعان متأخران عن الخطة</span><span class="attention-dots" aria-hidden="true">● ● ○</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>مهام مفتوحة</span><span class="metric-icon violet">☷</span></div><div class="metric-number-row"><strong id="metricTasks">—</strong><span class="metric-change neutral">من ٨٤ مهمة</span></div><div class="metric-foot"><span>١٢ موعدها هذا الأسبوع</span><span class="task-spark" aria-hidden="true">▂▃▅▃▆▄▇</span></div></article>
+      </section>
+
+      <section class="main-grid">
+        <section class="panel projects-panel" id="projects" aria-labelledby="projectsTitle">
+          <div class="panel-heading"><div><div class="panel-title-line"><span class="section-kicker">المحفظة</span><span class="live-dot" aria-hidden="true"></span></div><h2 id="projectsTitle">المشاريع النشطة <span id="visibleProjectCount" class="title-count">0</span></h2></div><button class="text-button" id="viewAllProjects" type="button">عرض الكل <span>←</span></button></div>
+          <div class="project-controls"><label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ابحث عن مشروع أو قائد..." autocomplete="off" aria-label="ابحث عن مشروع أو قائد"></label><label class="filter-label"><span class="sr-only">تصفية حسب الحالة</span><select id="statusFilter"><option value="all">كل الحالات</option><option value="on-track">حسب الخطة</option><option value="at-risk">معرّض للتأخير</option><option value="delayed">متأخر</option><option value="completed">مكتمل</option></select></label></div>
+          <div class="project-list" id="projectList" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden><span class="empty-icon">⌕</span><strong>ما لقينا مشاريع تطابق بحثك</strong><p>جرّب كلمة أخرى أو غيّر مرشح الحالة.</p><button class="text-button" id="clearFilters" type="button">مسح الفلاتر</button></div>
+          <div class="error-state" id="errorState" role="alert" hidden><strong>تعذّر تحميل المشاريع</strong><p id="errorMessage">تحقق من مصدر البيانات ثم حاول مجددًا.</p><button class="button button-secondary" id="retryBtn" type="button">إعادة المحاولة</button></div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel focus-panel" aria-labelledby="focusTitle">
+            <div class="panel-heading compact"><div><div class="section-kicker">نبض الفريق</div><h2 id="focusTitle">مؤشر التسليم</h2></div><button class="more-button" type="button" aria-label="خيارات مؤشر التسليم">•••</button></div>
+            <div class="focus-score"><div class="score-ring" role="img" aria-label="مؤشر التسليم ٧٦ بالمئة"><div><strong>٧٦<span>٪</span></strong><small>هذا الأسبوع</small></div></div><div class="score-copy"><strong>إيقاع ثابت</strong><p>الفريق أنجز <b>٣١ من ٤١</b> مهمة مخططة.</p><span class="score-trend">↑ ٦٪ <small>مقارنة بالأسبوع السابق</small></span></div></div>
+            <div class="focus-divider"></div>
+            <div class="focus-bottom"><span>أكثر الفرق تقدمًا</span><div class="team-chip"><span class="team-mini-avatar">م</span><b>منصة البيانات</b><span class="team-chip-score">٨٩٪</span></div></div>
+          </section>
+          <section class="panel deadlines-panel" id="calendar" aria-labelledby="deadlinesTitle">
+            <div class="panel-heading compact"><div><div class="section-kicker">على الرادار</div><h2 id="deadlinesTitle">المواعيد القادمة</h2></div><button class="calendar-button" type="button" aria-label="التقويم التجريبي">▦</button></div>
+            <div class="deadline-list" id="deadlineList"></div>
+            <button class="all-deadlines" type="button" id="showDeadlines">كل المواعيد <span>←</span></button>
+          </section>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="panel activity-panel" id="tasks" aria-labelledby="activityTitle">
+          <div class="panel-heading compact"><div><div class="section-kicker">آخر التحديثات</div><h2 id="activityTitle">حركة المشاريع</h2></div><button class="more-button" type="button" aria-label="خيارات حركة المشاريع">•••</button></div>
+          <div class="activity-list" id="activityList"></div>
+        </section>
+        <section class="panel team-panel" id="team" aria-labelledby="teamTitle">
+          <div class="panel-heading compact"><div><div class="section-kicker">توزيع العمل</div><h2 id="teamTitle">الفرق والمشاريع</h2></div><button class="text-button" id="teamsLink" type="button">تفاصيل الفرق <span>←</span></button></div>
+          <div class="team-rows" id="teamRows"></div>
+          <div class="team-footer"><span class="stacked-avatars" aria-label="أعضاء الفرق"><i>لم</i><i>ع</i><i>ر</i><i>س</i><b>+٨</b></span><span>١٢ عضوًا في المحفظة</span></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>مِرساة <i>·</i> مساحة عمل تجريبية</span><span>جميع البيانات المعروضة محاكاة محلية ولا تمثل بيانات فعلية.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <form id="projectForm" method="dialog">
+      <div class="dialog-header"><div><span class="section-kicker">إضافة إلى المحفظة</span><h2 id="dialogTitle">مشروع جديد</h2></div><button class="dialog-close" type="button" id="closeDialog" aria-label="إغلاق">×</button></div>
+      <p class="dialog-intro">أدخل التفاصيل الأساسية. يمكنك تعديلها لاحقًا.</p>
+      <label class="form-field">اسم المشروع <span>*</span><input name="name" required maxlength="70" placeholder="مثال: بوابة الخدمات الرقمية"></label>
+      <div class="form-row"><label class="form-field">الفريق المسؤول <span>*</span><select name="team" required><option value="">اختر الفريق</option><option>منصة البيانات</option><option>تجربة العميل</option><option>العمليات الرقمية</option><option>المنتج والنمو</option></select></label><label class="form-field">قائد المشروع <span>*</span><input name="lead" required maxlength="40" placeholder="الاسم"></label></div>
+      <div class="form-row"><label class="form-field">تاريخ التسليم <span>*</span><input name="dueDate" type="date" required></label><label class="form-field">التقدم الأولي<select name="progress"><option value="0">لم يبدأ — ٠٪</option><option value="10">١٠٪</option><option value="25">٢٥٪</option><option value="50">٥٠٪</option></select></label></div>
+      <p class="form-feedback" id="formFeedback" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancelDialog">إلغاء</button><button class="button button-primary" type="submit">إضافة المشروع <span>←</span></button></div>
+      <small class="demo-disclaimer">سيُضاف المشروع إلى جلسة العرض الحالية فقط.</small>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

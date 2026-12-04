@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b30">
+  <meta name="description" content="مِرقاب — بحث عربي منظّم عبر الويب والمصادر المفتوحة.">
+  <title>مِرقاب — محرك بحث</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">انتقل إلى النتائج</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="مِرقاب، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="15" cy="15" r="9"/><path d="m22 22 8 8M15 11v8m-4-4h8"/></svg></span>
+        <span class="brand-copy"><strong>مِرقاب</strong><small>بحثٌ يرى الصورة كاملة</small></span>
+      </a>
+      <div class="topbar-tools">
+        <span class="demo-pill"><i></i> وضع تجريبي</span>
+        <button class="icon-button" id="helpButton" type="button" aria-label="حول مِرقاب" title="حول مِرقاب"><span>؟</span></button>
+        <button class="avatar" type="button" aria-label="الحساب التجريبي">م</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="search-hero" aria-labelledby="hero-title">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> معرفةٌ أوضح، في مكانٍ واحد</div>
+        <h1 id="hero-title">ابحث بفضول.<br><span>واكتشف بثقة.</span></h1>
+        <p class="hero-intro">استكشف صفحات الويب والأخبار والدراسات — مع سياق المصدر، لا مجرد روابط.</p>
+        <form class="search-form" id="searchForm" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <label class="visually-hidden" for="searchInput">ابحث في الويب</label>
+          <input id="searchInput" type="search" placeholder="جرّب: الطاقة الشمسية في المنطقة العربية" autocomplete="off" spellcheck="false">
+          <kbd class="shortcut" aria-hidden="true">⌘ K</kbd>
+          <button class="search-submit" type="submit"><span>ابحث</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></button>
+        </form>
+        <div class="quick-searches"><span>مواضيع رائجة</span><button type="button" data-query="الذكاء الاصطناعي في التعليم">الذكاء الاصطناعي في التعليم</button><button type="button" data-query="المياه في الشرق الأوسط">المياه في الشرق الأوسط</button><button type="button" data-query="اقتصاد الفضاء العربي">اقتصاد الفضاء العربي</button></div>
+      </div>
+      <div class="hero-footnote"><span class="spark">✳</span> بحث عربي، بنتائج منتقاة وسياق واضح</div>
+    </section>
+
+    <section class="workspace" aria-label="منطقة البحث والنتائج">
+      <div class="workspace-top">
+        <div class="section-heading"><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg></span><div><h2>مساحة الاستكشاف</h2><p>نتائج demo محلية — لا اتصال بمصادر خارجية</p></div></div>
+        <button class="history-button" id="clearFilters" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10a7 7 0 1 0 2-5M3 4v4h4m3-1v4l3 2"/></svg> إعادة ضبط</button>
+      </div>
+      <nav class="type-tabs" aria-label="نوع النتائج" role="tablist">
+        <button class="type-tab active" data-kind="all" type="button" role="tab" aria-selected="true"><span>الكل</span><b id="count-all">—</b></button>
+        <button class="type-tab" data-kind="web" type="button" role="tab" aria-selected="false"><span>الويب</span><b id="count-web">—</b></button>
+        <button class="type-tab" data-kind="news" type="button" role="tab" aria-selected="false"><span>أخبار</span><b id="count-news">—</b></button>
+        <button class="type-tab" data-kind="research" type="button" role="tab" aria-selected="false"><span>دراسات</span><b id="count-research">—</b></button>
+        <button class="type-tab" data-kind="video" type="button" role="tab" aria-selected="false"><span>مرئيات</span><b id="count-video">—</b></button>
+      </nav>
+
+      <div class="results-layout">
+        <aside class="filters-panel" aria-label="تصفية النتائج">
+          <div class="filter-title"><h3>تضييق النتائج</h3><span class="filter-glyph">☷</span></div>
+          <fieldset class="filter-group"><legend>الفترة الزمنية</legend>
+            <label class="radio-row"><input type="radio" name="period" value="any" checked><span class="radio-custom"></span><span>في أي وقت</span></label>
+            <label class="radio-row"><input type="radio" name="period" value="year"><span class="radio-custom"></span><span>السنة الماضية</span></label>
+            <label class="radio-row"><input type="radio" name="period" value="month"><span class="radio-custom"></span><span>الشهر الماضي</span></label>
+            <label class="radio-row"><input type="radio" name="period" value="week"><span class="radio-custom"></span><span>الأسبوع الماضي</span></label>
+          </fieldset>
+          <fieldset class="filter-group source-filter"><legend>نوع المصدر</legend>
+            <label class="check-row"><input type="checkbox" name="source" value="official"><span class="check-custom"></span><span>جهات رسمية</span><em>موثّق</em></label>
+            <label class="check-row"><input type="checkbox" name="source" value="academic"><span class="check-custom"></span><span>أكاديمي</span></label>
+            <label class="check-row"><input type="checkbox" name="source" value="media"><span class="check-custom"></span><span>إعلام</span></label>
+          </fieldset>
+          <div class="filter-note"><span>✦</span><p>كل نتيجة تعرض تاريخها ونوع مصدرها لمساعدتك على التقييم.</p></div>
+        </aside>
+
+        <section class="results-column" id="results" aria-labelledby="resultsHeading">
+          <div class="results-toolbar">
+            <div><h2 id="resultsHeading">نتائج مقترحة</h2><p id="resultsMeta" aria-live="polite">جارٍ تجهيز البحث…</p></div>
+            <label class="sort-label" for="sortSelect">ترتيب حسب
+              <select id="sortSelect"><option value="relevance">الأكثر صلة</option><option value="newest">الأحدث أولاً</option></select>
+            </label>
+          </div>
+          <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+          <div class="results-list" id="resultsList" aria-live="polite" aria-busy="true"></div>
+          <div class="empty-state" id="emptyState" hidden><span class="empty-mark">⌕</span><h3>لم نعثر على نتائج مطابقة</h3><p>جرّب كلمات أوسع أو أزل بعض الفلاتر لتوسيع البحث.</p><button id="emptyReset" type="button">إزالة الفلاتر</button></div>
+          <div class="load-more-wrap"><button class="load-more" id="loadMore" type="button" hidden>عرض نتائج إضافية <span>↓</span></button></div>
+          <p class="results-disclaimer"><span>ⓘ</span> النتائج والمصادر في هذه التجربة أمثلة توضيحية مولّدة محلياً وليست نتائج ويب حية.</p>
+        </section>
+        <aside class="context-panel" aria-label="معلومات البحث">
+          <div class="signal-card"><div class="signal-top"><span class="signal-icon">✧</span><span class="live-label"><i></i> قراءة سياقية</span></div><h3>ابحث عن الفكرة،<br>لا عن الكلمات فقط.</h3><p>صُمم مِرقاب ليجمع لك زوايا متعددة من موضوعك، ويضع نوع المصدر وتاريخه في الواجهة.</p><div class="signal-divider"></div><div class="signal-stats"><div><strong id="visibleStat">—</strong><span>مصادر ظاهرة</span></div><div><strong>٤</strong><span>أنواع محتوى</span></div></div><div class="signal-decoration" aria-hidden="true">مِر<br>قاب</div></div>
+          <div class="tip-card"><span class="tip-icon">⌘</span><div><strong>اختصار سريع</strong><p>اضغط <kbd>/</kbd> للعودة إلى مربع البحث.</p></div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#home">مِرقاب <span>02.3</span></a><p>واجهة بحث تجريبية · جميع البيانات محلية</p><span>صُنعت للاستكشاف، لا للتتبّع.</span></footer>
+  <dialog id="aboutDialog" class="about-dialog"><button class="dialog-close" id="closeDialog" aria-label="إغلاق">×</button><span class="dialog-mark">✳</span><h2>أهلاً بك في مِرقاب</h2><p>محرك بحث تجريبي يعرض تجربة استكشاف منظّمة. النتائج والمصادر والفلاتر هنا بيانات محاكاة محلية — لا يوجد اتصال بالويب، ولا تُرسل كلمات بحثك إلى أي خدمة.</p><button class="dialog-done" id="dialogDone" type="button">فهمت</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

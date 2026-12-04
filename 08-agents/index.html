@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="مساحة تجريبية لتنظيم وكلاء الذكاء الاصطناعي ومراجعة تشغيلهم.">
+  <title>مِرصد — مساحة الوكلاء</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#main" aria-label="مِرصد، الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>مِرصد</strong><small>استوديو الوكلاء</small></span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-icon">ن</span><span><small>مساحة العمل</small><strong>فريق نواة</strong></span><span class="chevron">⌄</span></div>
+      <p class="nav-label">مساحة العمل</p>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#main" aria-current="page"><span class="nav-icon">▦</span>نظرة عامة <span class="nav-count">01</span></a>
+        <a class="nav-item" href="#agents"><span class="nav-icon">◉</span>الوكلاء <span class="nav-count" id="nav-agent-count">04</span></a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">↗</span>سجل التشغيل</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sandbox-note"><span class="sandbox-dot"></span><div><strong>بيئة تجريبية</strong><small>لا توجد اتصالات خارجية</small></div></div>
+        <button class="profile-button" type="button" aria-label="حساب سارة العتيبي"><span class="avatar avatar-user">س</span><span><strong>سارة العتيبي</strong><small>مسؤولة مساحة العمل</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>فريق نواة</span><b>/</b><strong>نظرة عامة</strong></div>
+        <div class="topbar-actions"><span class="demo-chip"><i></i> وضع العرض التجريبي</span><button class="icon-button" id="help-button" type="button" aria-label="معلومات عن العرض التجريبي" title="معلومات">؟</button></div>
+      </header>
+
+      <section class="page-heading" aria-labelledby="page-title">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span>مركز العمليات <span class="eyebrow-date" id="today-label"></span></p><h1 id="page-title">صباح الخير، سارة <span class="wave">✳</span></h1><p class="heading-subtitle">هذه صورة فريق وكلائك اليوم. راجعي ما يعمل، وتدخلي حين يحتاج الأمر.</p></div>
+        <button class="button button-primary" id="new-agent-button" type="button"><span aria-hidden="true">＋</span> إنشاء وكيل جديد</button>
+      </section>
+
+      <section class="summary-grid" aria-label="ملخص حالة الوكلاء">
+        <article class="metric-card metric-total"><div class="metric-top"><span>إجمالي الوكلاء</span><span class="metric-glyph">◉</span></div><strong id="metric-total">—</strong><small><span class="metric-muted">في مساحة العمل</span></small><div class="metric-spark spark-a" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>قيد التشغيل</span><span class="metric-glyph glyph-green">↗</span></div><strong id="metric-running">—</strong><small><span class="status-dot green"></span><span class="metric-muted">ضمن الحدود المتوقعة</span></small><div class="metric-spark spark-b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>تحتاج مراجعة</span><span class="metric-glyph glyph-amber">◷</span></div><strong id="metric-review">—</strong><small><span class="status-dot amber"></span><span class="metric-muted">تنتظر قرارك</span></small><div class="metric-spark spark-c" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>تشغيلات اليوم</span><span class="metric-glyph glyph-blue">⌁</span></div><strong id="metric-runs">—</strong><small><span class="trend-up">↑ 12%</span><span class="metric-muted">مقارنة بالأمس</span></small><div class="metric-spark spark-d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      </section>
+
+      <section class="attention-banner" id="attention-banner" aria-live="polite"><div class="attention-icon">!</div><div class="attention-copy"><strong id="attention-title">مراجعة مطلوبة</strong><span id="attention-text">هناك وكيل ينتظر توجيهك قبل متابعة العمل.</span></div><button id="review-attention" type="button" class="text-button">مراجعة الآن <span>←</span></button></section>
+
+      <section class="agents-section" id="agents" aria-labelledby="agents-title">
+        <div class="section-heading"><div><div class="section-kicker"><span class="kicker-mark">⌘</span>فريقك الذكي</div><h2 id="agents-title">الوكلاء <span class="section-count" id="section-agent-count">04</span></h2></div><button type="button" class="quiet-button" id="view-all-button">عرض كل الوكلاء <span>←</span></button></div>
+        <div class="toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="agent-search" type="search" placeholder="ابحث عن وكيل أو مهمة..." autocomplete="off" aria-label="ابحث عن وكيل أو مهمة"></label>
+          <div class="filter-tabs" role="group" aria-label="تصفية الوكلاء حسب الحالة"><button class="filter-tab is-selected" data-filter="all" type="button" aria-pressed="true">الكل <span id="count-all">0</span></button><button class="filter-tab" data-filter="active" type="button" aria-pressed="false">نشط</button><button class="filter-tab" data-filter="review" type="button" aria-pressed="false">مراجعة</button><button class="filter-tab" data-filter="paused" type="button" aria-pressed="false">متوقف</button></div>
+        </div>
+        <div id="agent-grid" class="agent-grid" aria-live="polite" aria-busy="false"></div>
+        <div id="empty-state" class="empty-state" hidden><div class="empty-orbit">⌕</div><h3>لم نعثر على وكلاء هنا</h3><p>جرّبي تغيير البحث أو اختيار حالة أخرى.</p><button class="button button-secondary" id="reset-filters" type="button">إعادة ضبط البحث</button></div>
+      </section>
+
+      <section class="activity-section" id="activity" aria-labelledby="activity-title">
+        <div class="section-heading activity-heading"><div><div class="section-kicker"><span class="kicker-mark">↗</span>ما يحدث الآن</div><h2 id="activity-title">آخر التشغيلات</h2></div><span class="live-indicator"><i></i> محاكاة مباشرة</span></div>
+        <div class="activity-panel"><div class="activity-head"><span>المهمة</span><span>الوكيل</span><span>النتيجة</span><span>الوقت</span><span></span></div><div id="activity-list" class="activity-list"></div><div id="activity-empty" class="activity-empty" hidden>لا توجد تشغيلات لعرضها بعد.</div></div>
+        <p class="footer-note"><span class="footer-shield">◇</span> كل ما تراه هنا بيانات محاكاة محلية — لا تُنفّذ مهام حقيقية ولا تتصل بأي خدمة.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="agent-dialog" class="agent-dialog" aria-labelledby="dialog-title"><form id="agent-form" method="dialog"><div class="dialog-top"><div><p class="eyebrow">إعداد مساحة العمل</p><h2 id="dialog-title">أنشئي وكيلاً جديداً</h2></div><button type="button" class="icon-button dialog-close" aria-label="إغلاق">×</button></div><p class="dialog-description">أضيفي تعريفاً تجريبياً للفريق. لن يتم ربطه بنموذج ذكاء اصطناعي أو خدمة خارجية.</p><label class="field-label" for="agent-name">اسم الوكيل</label><input class="form-input" id="agent-name" name="name" required minlength="2" maxlength="36" placeholder="مثال: مساعد التقارير"><label class="field-label" for="agent-role">المهمة الرئيسية</label><select class="form-input" id="agent-role" name="role"><option value="مساعد معرفة">مساعد معرفة</option><option value="تحليل البيانات">تحليل البيانات</option><option value="مراجعة المحتوى">مراجعة المحتوى</option><option value="تنسيق العمليات">تنسيق العمليات</option><option value="دعم العملاء">دعم العملاء</option></select><div class="dialog-actions"><button type="button" class="button button-secondary dialog-cancel">إلغاء</button><button type="submit" class="button button-primary">إضافة إلى الفريق <span>←</span></button></div></form></dialog>
+  <dialog id="detail-dialog" class="agent-dialog detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div><button type="button" class="icon-button detail-close" aria-label="إغلاق">×</button></dialog>
+</body>
+</html>

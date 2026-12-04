@@ -1,0 +1,73 @@
+﻿id,slug,project,stack,zip
+01,project-overlap,مسار — إدارة المشاريع والمهام,React + TypeScript + Vite,individual-zips/01-project-overlap.zip
+02,visual-file-organizer,مِلفّ — أداة تنظيم الملفات بصريًا (01.2),HTML + CSS + JavaScript,individual-zips/02-visual-file-organizer.zip
+03,bookmark-organizer,رِف — أداة تنظيم المواقع والمحفوظات (01.3),HTML + CSS + JavaScript,individual-zips/03-bookmark-organizer.zip
+04,issue-log,سجل المشكلات — 01.4,HTML + CSS + JavaScript,individual-zips/04-issue-log.zip
+05,codebase-companion,مِسبار — مساعد فهم المشاريع البرمجية,HTML + CSS + JavaScript,individual-zips/05-codebase-companion.zip
+06,spaces,أداة Spaces — 01.6,HTML + CSS + JavaScript,individual-zips/06-spaces.zip
+07,workflows,أداة Workflows — 01.7,HTML + CSS + JavaScript,individual-zips/07-workflows.zip
+08,agents,مِرصد — أداة Agents (01.8),HTML + CSS + JavaScript,individual-zips/08-agents.zip
+09,projects-pm,مِرساة — أداة Projects PM (01.9),HTML + CSS + JavaScript,individual-zips/09-projects-pm.zip
+10,social-marketing-hub,مِداد — لوحة التسويق الاجتماعي,HTML + CSS + JavaScript,individual-zips/10-social-marketing-hub.zip
+11,marketing-automation-suite,مِداد — منظومة أدوات التسويق والأتمتة متعددة المنصات,HTML + CSS + JavaScript,individual-zips/11-marketing-automation-suite.zip
+12,search-engine,مِرقاب — محرك بحث (02.3),HTML + CSS + JavaScript,individual-zips/12-search-engine.zip
+13,data-extractor,مرصد — أداة استخراج البيانات والزحف (02.4),HTML + CSS + JavaScript,individual-zips/13-data-extractor.zip
+14,specialist-agent-network,شبكة الوكلاء المتخصصين — 02.5,HTML + CSS + JavaScript,individual-zips/14-specialist-agent-network.zip
+15,social-feed-aggregator,مجمّع خلاصات التواصل الاجتماعي,HTML + CSS + JavaScript,individual-zips/15-social-feed-aggregator.zip
+16,youtube-roast,تطبيق تحميص يوتيوب (YT Roast App),HTML + CSS + JavaScript,individual-zips/16-youtube-roast.zip
+17,ai-video-maker,مولد فيديوهات بالذكاء الاصطناعي,HTML + CSS + JavaScript,individual-zips/17-ai-video-maker.zip
+18,notetube,NoteTube,HTML + CSS + JavaScript,individual-zips/18-notetube.zip
+19,reddit-sentiment-stocks,متنبئ الأسهم اعتمادًا على مشاعر Reddit,HTML + CSS + JavaScript,individual-zips/19-reddit-sentiment-stocks.zip
+20,tv-arena,TV Arena,HTML + CSS + JavaScript,individual-zips/20-tv-arena.zip
+21,game-arena,Game Arena,HTML + CSS + JavaScript,individual-zips/21-game-arena.zip
+22,flight-tracker-3d,متتبع الرحلات الجوية ثلاثي الأبعاد,HTML + CSS + JavaScript,individual-zips/22-flight-tracker-3d.zip
+23,ddos-live-map,خريطة هجمات حجب الخدمة الحية,HTML + CSS + JavaScript,individual-zips/23-ddos-live-map.zip
+24,creativity-calculator,حاسبة الإبداع,HTML + CSS + JavaScript,individual-zips/24-creativity-calculator.zip
+25,evolution-arena,Evolution Arena,HTML + CSS + JavaScript,individual-zips/25-evolution-arena.zip
+26,multiplayer-card-game,لعبة بطاقات متعددة اللاعبين,HTML + CSS + JavaScript,individual-zips/26-multiplayer-card-game.zip
+27,ai-murder-mystery,لعبة لغز جريمة بالذكاء الاصطناعي,HTML + CSS + JavaScript,individual-zips/27-ai-murder-mystery.zip
+28,geoguessr-game,لعبة التخمين الجغرافي,HTML + CSS + JavaScript,individual-zips/28-geoguessr-game.zip
+29,sandboxed-code-lab,بيئة برمجة سحابية معزولة,HTML + CSS + JavaScript,individual-zips/29-sandboxed-code-lab.zip
+30,job-application-agent,وكيل التقديم على الوظائف,HTML + CSS + JavaScript,individual-zips/30-job-application-agent.zip
+31,workflow-automation,أداة أتمتة سير العمل,HTML + CSS + JavaScript,individual-zips/31-workflow-automation.zip
+32,notebooklm-alternative,بديل NotebookLM,HTML + CSS + JavaScript,individual-zips/32-notebooklm-alternative.zip
+33,learning-companion,الرفيق الرقمي للتعلم الذاتي,HTML + CSS + JavaScript,individual-zips/33-learning-companion.zip
+34,translation-app,تطبيق الترجمة,HTML + CSS + JavaScript,individual-zips/34-translation-app.zip
+35,orchestra-ai,Orchestra AI,HTML + CSS + JavaScript,individual-zips/35-orchestra-ai.zip
+36,natural-language-office-files,مولّد الملفات المكتبية باللغة الطبيعية,HTML + CSS + JavaScript,individual-zips/36-natural-language-office-files.zip
+37,harness-system,منظومة Harness,HTML + CSS + JavaScript,individual-zips/37-harness-system.zip
+38,swarm-agents-library,مكتبة Swarm Agents,HTML + CSS + JavaScript,individual-zips/38-swarm-agents-library.zip
+39,one-personal-ai-os,نظام ONE الشخصي للذكاء الاصطناعي,HTML + CSS + JavaScript,individual-zips/39-one-personal-ai-os.zip
+40,local-ai-chat,تطبيق دردشة ذكاء اصطناعي محلي,HTML + CSS + JavaScript,individual-zips/40-local-ai-chat.zip
+41,natural-language-execution,المترجم من اللغة الطبيعية إلى التنفيذ,HTML + CSS + JavaScript,individual-zips/41-natural-language-execution.zip
+42,tracking-link-cleaner,منظف معلمات التتبع في الروابط,HTML + CSS + JavaScript,individual-zips/42-tracking-link-cleaner.zip
+43,email-privacy-assistant,مساعد إعداد خصوصية البريد الإلكتروني,HTML + CSS + JavaScript,individual-zips/43-email-privacy-assistant.zip
+44,telemetry-domain-registry,سجل نطاقات القياس عن بُعد,HTML + CSS + JavaScript,individual-zips/44-telemetry-domain-registry.zip
+45,alternative-frontends-directory,دليل الواجهات البديلة,HTML + CSS + JavaScript,individual-zips/45-alternative-frontends-directory.zip
+46,smart-home-privacy-profiles,ملفات خصوصية أجهزة المنزل الذكي,HTML + CSS + JavaScript,individual-zips/46-smart-home-privacy-profiles.zip
+47,email-link-protection-client,عميل موحد لحماية البريد والروابط,HTML + CSS + JavaScript,individual-zips/47-email-link-protection-client.zip
+48,network-dns-monitor,مراقب اتصالات الشبكة وDNS,HTML + CSS + JavaScript,individual-zips/48-network-dns-monitor.zip
+49,browser-fingerprint-lab,مختبر اختبار بصمة المتصفح,HTML + CSS + JavaScript,individual-zips/49-browser-fingerprint-lab.zip
+50,data-broker-deletion-manager,مدير طلبات حذف البيانات من وسطاء البيانات,HTML + CSS + JavaScript,individual-zips/50-data-broker-deletion-manager.zip
+51,home-assistant-openwrt-privacy,لوحة خصوصية Home Assistant وOpenWrt,HTML + CSS + JavaScript,individual-zips/51-home-assistant-openwrt-privacy.zip
+52,app-tracker-monitor,مراقب تتبع التطبيقات,HTML + CSS + JavaScript,individual-zips/52-app-tracker-monitor.zip
+53,rtb-auction-auditor,مدقق مزادات الإعلانات الفورية (RTB),HTML + CSS + JavaScript,individual-zips/53-rtb-auction-auditor.zip
+54,monitoring-transparency-auditor,مدقق شفافية مراقبة الموظفين والطلاب,HTML + CSS + JavaScript,individual-zips/54-monitoring-transparency-auditor.zip
+55,image-biometric-privacy,مجموعة أدوات خصوصية الصور والقياسات الحيوية,HTML + CSS + JavaScript,individual-zips/55-image-biometric-privacy.zip
+56,censorship-resistance-observatory,مرصد مقاومة الحجب والرقابة,HTML + CSS + JavaScript,individual-zips/56-censorship-resistance-observatory.zip
+57,global-data-deletion-system,نظام عالمي لإدارة حذف البيانات من وسطاء البيانات,HTML + CSS + JavaScript,individual-zips/57-global-data-deletion-system.zip
+58,unified-device-privacy-dashboard,لوحة خصوصية موحدة متعددة الأجهزة,HTML + CSS + JavaScript,individual-zips/58-unified-device-privacy-dashboard.zip
+59,censorship-resistant-updates,نظام توزيع تحديثات مقاوم للحجب,HTML + CSS + JavaScript,individual-zips/59-censorship-resistant-updates.zip
+60,rtb-data-minimization-standard,معيار شفافية وتقليل البيانات في RTB,HTML + CSS + JavaScript,individual-zips/60-rtb-data-minimization-standard.zip
+61,browser-fingerprinting-defense-standard,معيار شامل للدفاع ضد بصمة المتصفح,HTML + CSS + JavaScript,individual-zips/61-browser-fingerprinting-defense-standard.zip
+62,data-broker-rights-framework,إطار عالمي للوصول إلى بيانات وسطاء البيانات وحذفها,HTML + CSS + JavaScript,individual-zips/62-data-broker-rights-framework.zip
+63,social-network,تطبيق تواصل اجتماعي,HTML + CSS + JavaScript,individual-zips/63-social-network.zip
+64,private-secure-messenger,تطبيق تواصل يركز على الخصوصية والأمان,HTML + CSS + JavaScript,individual-zips/64-private-secure-messenger.zip
+65,community-platform,منصة مجتمعية,HTML + CSS + JavaScript,individual-zips/65-community-platform.zip
+66,udmcp-mesh-communication,UDMCP — منصة التواصل اللامركزي عبر Mesh,HTML + CSS + JavaScript,individual-zips/66-udmcp-mesh-communication.zip
+67,universal-ui-ux-framework,إطار Universal UI/UX,HTML + CSS + JavaScript,individual-zips/67-universal-ui-ux-framework.zip
+68,ui-component-prompts-library,مكتبة Prompts لتصميم الواجهات والمكونات,HTML + CSS + JavaScript,individual-zips/68-ui-component-prompts-library.zip
+69,react-rich-ai-responses-library,مكتبة React للردود الغنية بالذكاء الاصطناعي,HTML + CSS + JavaScript,individual-zips/69-react-rich-ai-responses-library.zip
+70,rich-chat-response-editor,محرر الردود الغنية داخل واجهات المحادثة,HTML + CSS + JavaScript,individual-zips/70-rich-chat-response-editor.zip
+71,nexus-rich-content-editor,NEXUS — المحرر الشامل للنصوص والمحتوى الغني,HTML + CSS + JavaScript,individual-zips/71-nexus-rich-content-editor.zip
+72,content-virality-analyzer,محلل التأثير والانتشار المتوقع للمحتوى,HTML + CSS + JavaScript,individual-zips/72-content-virality-analyzer.zip

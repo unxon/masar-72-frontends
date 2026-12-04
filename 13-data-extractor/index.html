@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a27">
+  <meta name="description" content="واجهة تجريبية لتنظيم مهام استخراج البيانات والزحف وحقولها ونتائجها.">
+  <title>مرصد | استخراج البيانات</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="api.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#overview" aria-label="مرصد، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 29V11h5l7 9 7-9h5v18h-5V19l-7 9-7-9v10z"/><circle cx="32" cy="8" r="3"/></svg></span>
+        <span><strong>مرصد</strong><small>مختبر البيانات</small></span>
+      </a>
+      <div class="workspace-label">مساحة العمل <span class="workspace-dot"></span></div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> نظرة عامة</button>
+        <button class="nav-item" data-view="jobs"><span class="nav-icon">▤</span> مهام الاستخراج <span class="nav-count" id="nav-job-count">0</span></button>
+        <button class="nav-item" data-view="fields"><span class="nav-icon">⌗</span> مكتبة الحقول</button>
+        <button class="nav-item" data-view="activity"><span class="nav-icon">◷</span> سجل التشغيل</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-kicker"><span class="sparkle">✳</span> مساحة تجريبية</div><p>كل البيانات هنا محلية، ولا يتم الاتصال بمواقع أو خدمات خارجية.</p><span class="demo-pill"><i></i> وضع العرض نشط</span></div>
+        <div class="profile"><div class="avatar">م</div><div><strong>محرر المساحة</strong><small>فريق أبحاث السوق</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>مساحة العمل</span><b>/</b><strong id="breadcrumb-current">نظرة عامة</strong></div>
+        <div class="top-actions"><span class="sync-indicator"><i></i> محاكاة محلية</span><button class="icon-button help-button" id="help-button" aria-label="حول البيانات التجريبية" title="حول البيانات التجريبية">؟</button><div class="avatar top-avatar" aria-label="محرر المساحة">م</div></div>
+      </header>
+
+      <section class="page-heading" id="heading-overview">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> الأربعاء، ٣ ديسمبر ٢٠٢٦ <span class="eyebrow-sep">·</span> لوحة العمل</div><h1>صباح البيانات، <span>مريم.</span></h1><p>كل ما تحتاجينه لتنظيم عمليات الجمع التجريبية، في مكان واحد.</p></div>
+        <button class="button button-primary" id="new-job-button"><span class="button-plus">＋</span> مهمة جديدة</button>
+      </section>
+      <section class="page-heading compact-heading hidden" id="heading-other"><div><div class="eyebrow"><span class="eyebrow-line"></span> مساحة العمل</div><h1 id="other-title">مهام الاستخراج</h1><p id="other-subtitle">إدارة مجموعات الجمع التجريبية وحقولها.</p></div><button class="button button-primary" id="new-job-button-alt"><span class="button-plus">＋</span> مهمة جديدة</button></section>
+
+      <div class="notice-bar" role="note"><span class="notice-icon">i</span><span><strong>بيانات توضيحية فقط.</strong> نتائج التشغيل والأحداث محاكاة محلية؛ لن تُرسل طلبات إلى أي موقع.</span><button class="notice-close" id="notice-close" aria-label="إخفاء التنبيه">×</button></div>
+
+      <section class="overview-panel" id="overview-panel">
+        <section class="metrics-grid" aria-label="ملخص مساحة العمل">
+          <article class="metric-card metric-primary"><div class="metric-top"><span>مهام نشطة</span><span class="metric-icon mint-icon">↗</span></div><div class="metric-value" id="metric-active">—</div><div class="metric-foot"><span class="metric-dot"></span> جاهزة أو قيد المحاكاة <span class="foot-end">من <b id="metric-total">—</b> مهام</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>سجلات مستخرجة</span><span class="metric-icon violet-icon">▦</span></div><div class="metric-value"><span id="metric-records">—</span><small>سجل</small></div><div class="metric-foot"><span class="metric-trend">↑ ١٢٫٨٪</span> <span>مقارنة بالفترة السابقة</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>متوسط الاكتمال</span><span class="metric-icon amber-icon">◴</span></div><div class="metric-value"><span id="metric-success">—</span><small>٪</small></div><div class="metric-foot"><span class="metric-spark">▂ ▄ ▃ ▆ ▅ ▇</span> <span>للمحاكاة الأخيرة</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>حقول منظّمة</span><span class="metric-icon blue-icon">⌗</span></div><div class="metric-value"><span id="metric-fields">—</span><small>حقل</small></div><div class="metric-foot"><span>عبر كل مخططات البيانات</span></div></article>
+        </section>
+        <section class="content-grid">
+          <div class="panel jobs-panel" id="jobs-panel">
+            <div class="panel-heading"><div><div class="section-overline">مساحة الاستخراج</div><h2>المهام الأخيرة <span class="heading-count" id="jobs-heading-count">0</span></h2></div><button class="text-button" data-view-link="jobs">عرض جميع المهام <span>←</span></button></div>
+            <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="job-search" placeholder="ابحث باسم المهمة أو المصدر…" aria-label="ابحث في المهام"><kbd>⌘ K</kbd></label><div class="filter-group" role="group" aria-label="تصفية المهام حسب الحالة"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="running">قيد التشغيل</button><button class="filter-chip" data-filter="ready">جاهزة</button><button class="filter-chip" data-filter="paused">متوقفة</button></div></div>
+            <div id="jobs-list" class="jobs-list" aria-live="polite"></div>
+            <div class="empty-state hidden" id="jobs-empty"><div class="empty-art">⌕</div><h3>لم نعثر على مهام مطابقة</h3><p>جرّبي تغيير عبارة البحث أو إزالة التصفية الحالية.</p><button class="text-button" id="clear-search">مسح البحث والتصفية</button></div>
+            <div class="panel-footer"><span id="results-count">—</span><button class="text-button" data-view-link="jobs">فتح قائمة المهام <span>←</span></button></div>
+          </div>
+          <aside class="side-stack">
+            <section class="panel source-panel"><div class="panel-heading small-heading"><div><div class="section-overline">توزيع المصادر</div><h2>أين نجمع؟</h2></div><span class="small-muted">هذا الأسبوع</span></div><div class="source-chart" aria-label="مخطط توضيحي لتوزيع أنواع المصادر"><div class="donut" id="source-donut"><div><strong id="source-total">—</strong><small>مصدر</small></div></div><div class="legend-list" id="source-legend"></div></div><div class="source-caption"><span class="caption-dot"></span> التوزيع مبني على المهام التجريبية</div></section>
+            <section class="tip-card"><div class="tip-heading"><span class="tip-bulb">✳</span><span>ملاحظة من المختبر</span><span class="tip-index">01 / 03</span></div><p>قسّمي البيانات إلى حقول واضحة قبل تشغيل أي مهمة. المخطط الجيد يجعل النتائج أسهل في المراجعة والمقارنة.</p><div class="tip-bottom"><span>نصيحة تنظيمية</span><span class="tip-arrows">← &nbsp; →</span></div></section>
+          </aside>
+        </section>
+        <section class="panel activity-preview"><div class="panel-heading"><div><div class="section-overline">آخر التغييرات</div><h2>من سجلّك</h2></div><button class="text-button" data-view-link="activity">السجل الكامل <span>←</span></button></div><div id="activity-preview-list" class="activity-list"></div></section>
+      </section>
+
+      <section class="panel full-panel hidden" id="jobs-page"><div class="panel-heading"><div><div class="section-overline">التنظيم والتشغيل</div><h2>كل مهام الاستخراج <span class="heading-count" id="jobs-page-count">0</span></h2></div><button class="button button-outline" id="export-button">↓ تصدير القائمة</button></div><div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="job-search-full" placeholder="ابحث باسم المهمة أو المصدر…" aria-label="ابحث في جميع المهام"></label><div class="filter-group" role="group" aria-label="تصفية المهام حسب الحالة"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="running">قيد التشغيل</button><button class="filter-chip" data-filter="ready">جاهزة</button><button class="filter-chip" data-filter="paused">متوقفة</button></div></div><div id="all-jobs-list" class="jobs-list"></div></section>
+
+      <section class="panel full-panel hidden" id="fields-page"><div class="panel-heading"><div><div class="section-overline">قاموس البيانات</div><h2>مكتبة الحقول</h2></div><span class="small-muted">مخططات توضيحية قابلة للتخصيص</span></div><p class="page-intro">حقول مشتركة عبر مجموعات البيانات في مساحة العمل. لا ترتبط هذه التعريفات بمصدر حي.</p><div class="table-wrap"><table><thead><tr><th>اسم الحقل</th><th>المفتاح</th><th>النوع</th><th>يُستخدم في</th><th>الحالة</th></tr></thead><tbody id="fields-table"></tbody></table></div></section>
+
+      <section class="panel full-panel hidden" id="activity-page"><div class="panel-heading"><div><div class="section-overline">متابعة التجارب</div><h2>سجل التشغيل</h2></div><span class="demo-tag">محلي تجريبي</span></div><p class="page-intro">أحداث مصطنعة توضح دورة حياة المهام؛ لا تمثل نشاطًا شبكيًا فعليًا.</p><div id="activity-full-list" class="activity-list activity-full"></div></section>
+      <footer class="app-footer"><span>مرصد <span class="footer-separator">·</span> مساحة تجريبية مستقلة</span><span>لا اتصال خارجي <span class="footer-lock">◆</span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="job-modal" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><div><div class="section-overline">إعداد مجموعة جديدة</div><h2 id="modal-title">أنشئي مهمة استخراج</h2></div><button class="icon-button modal-close" id="modal-close" aria-label="إغلاق النافذة">×</button></div><p class="modal-intro">أضيفي تعريفًا تجريبيًا للمهمة. لن يُفتح الرابط ولن يبدأ اتصال.</p><form id="job-form"><label class="form-label" for="job-name">اسم المهمة <span>*</span></label><input class="form-input" id="job-name" name="name" required maxlength="60" placeholder="مثال: متابعة إعلانات المتاجر"><label class="form-label" for="job-source">مصدر تجريبي <span>*</span></label><input class="form-input" id="job-source" name="source" required maxlength="100" placeholder="اسم المصدر أو نطاق توضيحي (مثال: example.test)"><div class="form-row"><div><label class="form-label" for="job-type">نوع المصدر</label><select class="form-input" id="job-type" name="type"><option value="website">موقع ويب</option><option value="catalog">كتالوج</option><option value="feed">تغذية بيانات</option><option value="document">مستندات</option></select></div><div><label class="form-label" for="job-frequency">وتيرة المحاكاة</label><select class="form-input" id="job-frequency" name="frequency"><option value="يوميًا">يوميًا</option><option value="كل ٦ ساعات">كل ٦ ساعات</option><option value="أسبوعيًا">أسبوعيًا</option><option value="يدوي">يدوي</option></select></div></div><label class="form-label" for="job-fields">الحقول المطلوبة <span class="optional-label">اختياري</span></label><input class="form-input" id="job-fields" name="fields" placeholder="العنوان، السعر، تاريخ النشر"><div class="form-callout"><span>i</span><span>ستُحفظ المهمة محليًا داخل هذه الصفحة فقط كبيانات عرض توضيحية.</span></div><div class="form-error hidden" id="form-error" role="alert"></div><div class="modal-actions"><button type="button" class="button button-outline" id="cancel-modal">إلغاء</button><button type="submit" class="button button-primary" id="save-job">حفظ المهمة <span>←</span></button></div></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

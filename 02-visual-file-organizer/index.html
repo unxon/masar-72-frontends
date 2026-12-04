@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="واجهة تجريبية لتنظيم الملفات واستكشاف المجلدات بصريًا.">
+  <title>مِلفّ — منظّم الملفات</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="api.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#" aria-label="مِلفّ، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M5 10.5A3.5 3.5 0 0 1 8.5 7h6.2l3.2 3.4h9.6A3.5 3.5 0 0 1 31 13.9v12.6a3.5 3.5 0 0 1-3.5 3.5h-19A3.5 3.5 0 0 1 5 26.5z"/><path d="M5 15h26"/></svg></span>
+        <span><b>مِلفّ</b><small>استوديو الملفات</small></span>
+      </a>
+      <div class="workspace-label">مساحة العمل <span class="online-dot"></span></div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-nav="home"><span class="nav-icon">⌂</span>نظرة عامة</button>
+        <button class="nav-item" data-nav="all"><span class="nav-icon">▤</span>كل الملفات <span class="nav-count">128</span></button>
+        <button class="nav-item" data-nav="starred"><span class="nav-icon">☆</span>المميزة</button>
+        <button class="nav-item" data-nav="recent"><span class="nav-icon">◷</span>الأخيرة</button>
+      </nav>
+      <div class="side-section-head"><span>مجلداتي</span><button class="icon-button small" id="sidebarAddFolder" aria-label="إضافة مجلد" title="مجلد جديد">＋</button></div>
+      <nav class="folder-nav" aria-label="المجلدات">
+        <button class="folder-link" data-folder="المشاريع"><span class="folder-mini blue">▰</span>المشاريع <span class="folder-arrow">›</span></button>
+        <button class="folder-link nested" data-folder="هوية نَوْر"><span class="folder-mini lavender">▰</span>هوية نَوْر</button>
+        <button class="folder-link nested" data-folder="تقرير الأثر"><span class="folder-mini orange">▰</span>تقرير الأثر</button>
+        <button class="folder-link" data-folder="التصميم"><span class="folder-mini pink">▰</span>التصميم</button>
+        <button class="folder-link" data-folder="المستندات"><span class="folder-mini green">▰</span>المستندات</button>
+        <button class="folder-link" data-folder="الأرشيف"><span class="folder-mini gray">▰</span>الأرشيف</button>
+      </nav>
+      <div class="storage-card">
+        <div class="storage-top"><span>مساحة تجريبية</span><span>68%</span></div>
+        <div class="storage-track"><span></span></div>
+        <small>6.8 من 10 جيجابايت</small>
+        <button class="storage-action" id="storageInfo">تفاصيل التخزين <span>←</span></button>
+      </div>
+      <div class="sidebar-user"><div class="avatar">س</div><div><b>سارة العتيبي</b><small>مساحة شخصية</small></div><button class="icon-button small" id="userMenu" aria-label="خيارات الحساب">···</button></div>
+    </aside>
+
+    <main id="main" class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark compact">م</span><b>مِلفّ</b></div>
+        <div class="breadcrumbs" id="breadcrumbs" aria-label="مسار المجلد"><span>مساحتي</span><span class="crumb-sep">/</span><b>نظرة عامة</b></div>
+        <div class="top-actions">
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ابحث عن ملف أو مجلد…" aria-label="ابحث عن ملف أو مجلد"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification" id="notifications" aria-label="الإشعارات" title="الإشعارات">♧<i></i></button>
+          <div class="avatar top-avatar" aria-label="سارة العتيبي">س</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span>الثلاثاء، ٢٤ سبتمبر ٢٠٢٤</p><h1>مساحة مرتبة، <em>ذهن أصفى.</em></h1><p class="intro">كل ملفاتك في مكانها. وهذا ملخص مساحتك اليوم.</p></div>
+          <button class="primary-button" id="uploadButton"><span class="plus">＋</span> إضافة ملف <span class="button-caret">⌄</span></button>
+        </section>
+
+        <section class="metrics-grid" aria-label="ملخص المساحة">
+          <article class="metric-card metric-main"><div class="metric-top"><span class="metric-icon files-icon">▤</span><span class="metric-trend">↗ ١٢٪</span></div><strong id="metricFiles">128</strong><span class="metric-label">إجمالي الملفات</span><div class="metric-foot"><span class="tiny-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>مقارنة بالشهر الماضي</small></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon folders-icon">▰</span><span class="metric-note">في ٦ تصنيفات</span></div><strong id="metricFolders">12</strong><span class="metric-label">مجلدًا منظّمًا</span><div class="metric-foot"><span class="metric-dot purple"></span><small>آخر مجلد: <b>هوية نَوْر</b></small></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon storage-icon">◉</span><span class="metric-note">من أصل 10 GB</span></div><strong>6.8 <small>GB</small></strong><span class="metric-label">المساحة المستخدمة</span><div class="metric-foot"><span class="storage-mini"><i></i></span><small>بقي <b>3.2 GB</b></small></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon recent-icon">◷</span><span class="metric-note">آخر ٧ أيام</span></div><strong>24</strong><span class="metric-label">ملفًا تم تحديثه</span><div class="metric-foot"><span class="metric-dot coral"></span><small>آخر نشاط <b>منذ ١٢ دقيقة</b></small></div></article>
+        </section>
+
+        <section class="workspace-grid">
+          <div class="main-column">
+            <section class="panel folders-panel" aria-labelledby="foldersHeading">
+              <div class="section-heading"><div><h2 id="foldersHeading">مجلداتك</h2><p>نظرة سريعة على مساحاتك النشطة</p></div><button class="text-button" id="seeAllFolders">عرض الكل <span>←</span></button></div>
+              <div class="folder-cards" id="folderCards"></div>
+            </section>
+
+            <section class="panel files-panel" aria-labelledby="filesHeading">
+              <div class="section-heading files-heading"><div><h2 id="filesHeading">الملفات الأخيرة</h2><p id="fileCountLabel">كل ما عملت عليه مؤخرًا</p></div><div class="file-tools"><label class="filter-select"><span class="sr-only">تصفية حسب النوع</span><select id="typeFilter"><option value="all">كل الأنواع</option><option value="document">مستندات</option><option value="image">صور</option><option value="design">تصاميم</option><option value="spreadsheet">جداول</option><option value="folder">مجلدات</option></select></label><div class="view-toggle" aria-label="طريقة العرض"><button class="view-button selected" data-view="list" aria-label="عرض القائمة" title="قائمة">☷</button><button class="view-button" data-view="grid" aria-label="عرض الشبكة" title="شبكة">▦</button></div></div></div>
+              <div class="table-wrap"><table class="file-table"><thead><tr><th scope="col"><button class="sort-button" data-sort="name">الاسم <span>↕</span></button></th><th scope="col">آخر تعديل</th><th scope="col">الحجم</th><th scope="col">المكان</th><th scope="col"><span class="sr-only">إجراءات</span></th></tr></thead><tbody id="fileRows"></tbody></table></div>
+              <div class="empty-state" id="emptyState" hidden><span class="empty-graphic">⌕</span><h3>ما لقينا ملفات هنا</h3><p>جرّب كلمة بحث ثانية أو غيّر خيارات التصفية.</p><button class="text-button" id="clearFilters">مسح البحث والتصفية</button></div>
+              <div class="files-footer"><span id="resultsSummary">يعرض ٦ من ١٢٨ ملفًا</span><button class="text-button" id="loadMore">عرض المزيد <span>↓</span></button></div>
+            </section>
+          </div>
+
+          <aside class="right-column" aria-label="نظرة على المساحة">
+            <section class="panel activity-panel"><div class="section-heading compact-heading"><div><h2>النشاط الأخير</h2><p>حركة ملفاتك في مساحة العمل</p></div><button class="icon-button small" id="activityMore" aria-label="المزيد">···</button></div><div class="activity-list" id="activityList"></div><button class="activity-link" id="allActivity">سجل النشاط الكامل <span>←</span></button></section>
+            <section class="organize-card"><div class="organize-bloom" aria-hidden="true"><span>✳</span><i></i><i></i></div><span class="organize-tag">اقتراح اليوم</span><h3>لمسة ترتيب صغيرة؟</h3><p>لديك ٤ ملفات غير مصنّفة. خصص لها مكانًا يسهل الرجوع إليه.</p><button id="organizeButton">رتّب ملفاتي <span>←</span></button><small>اقتراح محلي تجريبي</small></section>
+            <section class="panel type-panel"><div class="section-heading compact-heading"><div><h2>توزيع الملفات</h2><p>حسب النوع</p></div><span class="type-period">هذا الشهر <span>⌄</span></span></div><div class="type-chart" id="typeChart" aria-label="توزيع الملفات حسب النوع"></div><div class="legend-list"><span><i class="legend-color violet"></i>مستندات <b>٤٢٪</b></span><span><i class="legend-color yellow"></i>صور وتصاميم <b>٣١٪</b></span><span><i class="legend-color teal"></i>أخرى <b>٢٧٪</b></span></div></section>
+          </aside>
+        </section>
+        <footer class="page-footer"><span>مِلفّ <span class="footer-dot">·</span> مساحة عرض تجريبية</span><span>بيانات محلية، لا يتم الوصول إلى ملفات جهازك</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <dialog class="modal" id="actionDialog" aria-labelledby="dialogTitle"><form method="dialog" id="actionForm"><div class="modal-head"><div><span class="modal-kicker">مساحة مِلفّ</span><h2 id="dialogTitle">إضافة مجلد</h2></div><button type="button" class="icon-button" data-close aria-label="إغلاق">×</button></div><label class="field-label" for="folderName">اسم المجلد</label><input class="text-input" id="folderName" name="name" maxlength="40" placeholder="مثال: ملفات العميل" required><p class="field-hint">سيُضاف المجلد إلى مساحة العرض التجريبية فقط.</p><div class="modal-actions"><button type="button" class="secondary-button" data-close>إلغاء</button><button class="primary-button" type="submit" id="submitAction">إنشاء المجلد</button></div></form></dialog>
+  <dialog class="modal details-modal" id="detailsDialog" aria-labelledby="detailsTitle"><div class="modal-head"><div><span class="modal-kicker">تفاصيل الملف</span><h2 id="detailsTitle">معلومات الملف</h2></div><button type="button" class="icon-button" data-close aria-label="إغلاق">×</button></div><div id="detailsContent"></div><div class="modal-actions"><button class="secondary-button" data-close>إغلاق</button><button class="primary-button" id="detailRename">إعادة تسمية</button></div></dialog>
+  <input type="file" id="fileInput" hidden multiple aria-label="اختيار ملفات من الجهاز" accept="*/*">
+  <noscript><div class="noscript">لتشغيل واجهة العرض، يرجى تفعيل JavaScript في المتصفح.</div></noscript>
+</body>
+</html>

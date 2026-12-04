@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e24">
+  <meta name="description" content="لوحة محلية تجريبية لإدارة الحملات التسويقية متعددة القنوات.">
+  <title>مِداد | منظومة التسويق والأتمتة</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#overview" aria-label="مِداد، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 27.5 15.5 12l4.5 9 4.2-7.3L32 28H8Z"/><path d="M12.5 28h15"/></svg></span>
+        <span><strong>مِداد</strong><small>منظومة النمو</small></span>
+      </a>
+      <div class="workspace-chip"><span class="workspace-dot"></span><span><b>مساحة النمو</b><small>الفريق التسويقي</small></span><span class="chevron">⌄</span></div>
+      <p class="nav-caption">مساحة العمل</p>
+      <nav class="primary-nav" aria-label="التنقل">
+        <button class="nav-link active" type="button" data-view="overview" aria-current="page"><span class="nav-icon">◫</span>نظرة عامة</button>
+        <button class="nav-link" type="button" data-view="campaigns"><span class="nav-icon">✳</span>الحملات <span class="nav-count" id="navCampaignCount">06</span></button>
+        <button class="nav-link" type="button" data-view="calendar"><span class="nav-icon">▦</span>تقويم المحتوى <span class="soon-label">قريباً</span></button>
+        <button class="nav-link" type="button" data-view="audiences"><span class="nav-icon">◎</span>الجمهور</button>
+      </nav>
+      <p class="nav-caption tools-caption">الأدوات</p>
+      <nav class="primary-nav" aria-label="أدوات المنظومة">
+        <button class="nav-link" type="button" data-view="automations"><span class="nav-icon">⌁</span>مسارات الأتمتة <span class="nav-count muted-count">3</span></button>
+        <button class="nav-link" type="button" data-view="insights"><span class="nav-icon">⌁</span>رؤى ذكية <span class="ai-dot">AI</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="plan-card" aria-label="ملخص الاستخدام التجريبي">
+        <div class="plan-orbit" aria-hidden="true">✦</div>
+        <b>كل القنوات في مكان واحد</b>
+        <p>تجربة محلية لربط التخطيط بالقياس.</p>
+        <div class="plan-meter"><span></span></div>
+        <small>بيانات تجريبية · لا يوجد اتصال خارجي</small>
+      </section>
+      <button class="profile-button" type="button" aria-label="الملف الشخصي التجريبي"><span class="avatar">ل</span><span><b>لينا العتيبي</b><small>مديرة التسويق</small></span><span class="profile-more">···</span></button>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>مساحة النمو</span><span class="crumb-slash">/</span><strong id="breadcrumbTitle">نظرة عامة</strong></div>
+        <div class="topbar-actions">
+          <span class="demo-pill"><span></span>وضع تجريبي</span>
+          <button class="icon-button notification-button" type="button" aria-label="الإشعارات التجريبية"><span>♧</span><i></i></button>
+          <span class="topbar-date" id="todayLabel">الثلاثاء، ١٢ نوفمبر</span>
+        </div>
+      </header>
+
+      <section class="content-wrap" aria-label="لوحة التسويق">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> لوحة القيادة <span class="eyebrow-period">· آخر ٣٠ يوماً</span></p>
+            <h1 id="pageTitle">صباح الخير، لينا <span class="sun-symbol" aria-hidden="true">✳</span></h1>
+            <p class="page-subtitle" id="pageSubtitle">هذا ملخص نمو حملاتك عبر القنوات. خطوة صغيرة اليوم تصنع فرقاً كبيراً.</p>
+          </div>
+          <button class="button button-primary" id="newCampaignButton" type="button"><span class="plus">＋</span> حملة جديدة</button>
+        </div>
+
+        <div class="notice-banner" role="note"><span class="notice-icon">i</span><span><b>معاينة آمنة:</b> كل الأرقام والتوصيات هنا محاكاة محلية، ولا تُرسل رسائل أو تتصل بمنصات حقيقية.</span><button type="button" class="notice-close" aria-label="إخفاء التنبيه">×</button></div>
+
+        <section class="metrics-grid" aria-label="مؤشرات الأداء">
+          <article class="metric-card metric-featured"><div class="metric-top"><span>إجمالي الوصول</span><span class="metric-glyph glyph-teal">↗</span></div><div class="metric-value" id="reachMetric">—</div><div class="metric-foot"><span class="trend positive">↑ ١٨٫٦٪</span><span>مقارنة بالفترة السابقة</span></div><div class="sparkline spark-a" aria-hidden="true"><svg viewBox="0 0 160 46" preserveAspectRatio="none"><path d="M0 37 C12 29 17 34 28 27S43 34 54 23 69 29 81 18 96 25 108 14 122 19 135 10 148 14 160 4"/></svg></div></article>
+          <article class="metric-card"><div class="metric-top"><span>التحويلات</span><span class="metric-glyph glyph-amber">◎</span></div><div class="metric-value" id="conversionMetric">—</div><div class="metric-foot"><span class="trend positive">↑ ٩٫٢٪</span><span>من النقر إلى الإجراء</span></div><div class="sparkline spark-b" aria-hidden="true"><svg viewBox="0 0 160 46" preserveAspectRatio="none"><path d="M0 35 C15 33 17 22 30 28S47 31 58 20 71 26 84 16 101 23 113 13 128 19 140 9 151 11 160 3"/></svg></div></article>
+          <article class="metric-card"><div class="metric-top"><span>متوسط تكلفة التحويل</span><span class="metric-glyph glyph-coral">⌁</span></div><div class="metric-value" id="costMetric">—</div><div class="metric-foot"><span class="trend positive">↓ ٦٫٤٪</span><span>أقل من الشهر الماضي</span></div><div class="sparkline spark-c" aria-hidden="true"><svg viewBox="0 0 160 46" preserveAspectRatio="none"><path d="M0 7 C13 13 20 10 30 16S48 14 58 23 75 15 86 26 102 19 114 30 129 22 141 35 152 28 160 40"/></svg></div></article>
+          <article class="metric-card"><div class="metric-top"><span>عائد الإنفاق الإعلاني</span><span class="metric-glyph glyph-lilac">✧</span></div><div class="metric-value" id="roasMetric">—</div><div class="metric-foot"><span class="trend positive">↑ ٠٫٨ نقطة</span><span>على الإنفاق المدفوع</span></div><div class="sparkline spark-d" aria-hidden="true"><svg viewBox="0 0 160 46" preserveAspectRatio="none"><path d="M0 38 C13 34 17 37 29 29S43 31 55 25 68 30 81 17 96 24 108 15 124 21 136 9 148 13 160 4"/></svg></div></article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel performance-panel" aria-labelledby="performanceTitle">
+            <div class="panel-heading"><div><p class="section-kicker">نظرة الأداء</p><h2 id="performanceTitle">الوصول والتفاعل</h2></div><label class="select-wrap"><span class="sr-only">الفترة الزمنية للرسم</span><select id="chartPeriod"><option value="30">آخر ٣٠ يوماً</option><option value="7">آخر ٧ أيام</option><option value="90">آخر ٩٠ يوماً</option></select></label></div>
+            <div class="chart-legend"><span><i class="legend-dot reach-dot"></i>الوصول</span><span><i class="legend-dot engagement-dot"></i>التفاعل</span><span class="chart-total">ذروة يومية <b id="peakLabel">١٢٫٤ ألف</b></span></div>
+            <div class="chart-box"><div class="chart-y-labels" aria-hidden="true"><span>١٥ ألف</span><span>١٠ آلاف</span><span>٥ آلاف</span><span>٠</span></div><svg id="performanceChart" class="performance-chart" role="img" aria-label="رسم بياني تجريبي للوصول والتفاعل خلال الفترة المحددة" viewBox="0 0 680 220" preserveAspectRatio="none"><defs><linearGradient id="reachFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#46b9a2" stop-opacity=".22"/><stop offset="1" stop-color="#46b9a2" stop-opacity="0"/></linearGradient></defs><path class="chart-grid-line" d="M0 20H680M0 76H680M0 132H680M0 188H680"/><path class="reach-area" d="M0 151 C35 144 43 118 80 127 S124 95 163 110 S206 83 245 95 S285 72 325 82 S365 52 405 67 S447 49 485 59 S526 31 565 48 S625 24 680 31 V188 H0Z"/><path class="reach-line" d="M0 151 C35 144 43 118 80 127 S124 95 163 110 S206 83 245 95 S285 72 325 82 S365 52 405 67 S447 49 485 59 S526 31 565 48 S625 24 680 31"/><path class="engagement-line" d="M0 174 C35 169 44 159 80 165 S125 143 163 153 S205 128 245 143 S285 117 325 131 S365 102 405 122 S448 109 485 119 S525 93 565 105 S625 84 680 92"/><circle class="chart-point" cx="565" cy="48" r="5"/></svg></div>
+            <div class="chart-x-labels" aria-hidden="true"><span>١٤ أكتوبر</span><span>٢١ أكتوبر</span><span>٢٨ أكتوبر</span><span>٤ نوفمبر</span><span>١٢ نوفمبر</span></div>
+          </section>
+          <section class="panel channels-panel" aria-labelledby="channelsTitle"><div class="panel-heading"><div><p class="section-kicker">أين ينمو جمهورك؟</p><h2 id="channelsTitle">أداء القنوات</h2></div><button class="text-button" type="button" data-view="campaigns">التفاصيل <span>←</span></button></div><div class="channel-list" id="channelList" aria-live="polite"></div><div class="channel-insight"><span class="insight-spark">✦</span><p><b>ملاحظة ذكية</b><br>البريد الإلكتروني يقود أعلى معدل تحويل هذا الشهر.</p><span class="insight-arrow">↗</span></div></section>
+        </div>
+
+        <section class="panel campaigns-panel" id="campaignsSection" aria-labelledby="campaignsTitle">
+          <div class="panel-heading campaign-heading"><div><p class="section-kicker">إدارة التنفيذ</p><h2 id="campaignsTitle">حملاتك النشطة <span class="heading-count" id="activeCampaignCount">—</span></h2></div><div class="campaign-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">ابحث باسم الحملة</span><input id="campaignSearch" type="search" placeholder="ابحث عن حملة…" autocomplete="off"></label><label class="select-wrap filter-select"><span class="sr-only">تصفية الحملات حسب الحالة</span><select id="statusFilter"><option value="all">كل الحالات</option><option value="active">نشطة</option><option value="scheduled">مجدولة</option><option value="paused">متوقفة</option></select></label><button class="button button-secondary" id="viewAllButton" type="button">عرض الكل <span>←</span></button></div></div>
+          <div class="table-wrap"><table><thead><tr><th scope="col">الحملة</th><th scope="col">القنوات</th><th scope="col">الحالة</th><th scope="col">الوصول</th><th scope="col">التحويلات</th><th scope="col">آخر تحديث</th><th scope="col"><span class="sr-only">إجراءات</span></th></tr></thead><tbody id="campaignRows"></tbody></table><div class="empty-state" id="emptyState" hidden><span class="empty-icon">⌕</span><b>لم نعثر على حملات مطابقة</b><p>جرّبي تغيير البحث أو مرشح الحالة.</p><button type="button" class="text-button" id="resetFiltersButton">مسح المرشحات</button></div><div class="error-state" id="errorState" hidden role="alert"><b>تعذر تحميل الحملات</b><p id="errorMessage">تحققي من الاتصال ثم أعيدي المحاولة.</p><button class="button button-secondary" id="retryButton" type="button">إعادة المحاولة</button></div></div>
+          <div class="table-footer"><span id="resultCount">يعرض ٠ حملات</span><button class="text-button" type="button" id="sortButton" aria-label="ترتيب الحملات حسب الوصول">ترتيب حسب الوصول <span>↕</span></button></div>
+        </section>
+        <footer class="app-footer"><span>مِداد · منظومة النمو</span><span><i></i> البيانات المعروضة تجريبية ومحلية</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="campaign-dialog" id="campaignDialog" aria-labelledby="dialogTitle">
+    <form id="campaignForm" novalidate>
+      <div class="dialog-heading"><div><p class="section-kicker">أضيفي فكرة جديدة</p><h2 id="dialogTitle">إنشاء حملة</h2></div><button class="dialog-close" type="button" id="closeDialogButton" aria-label="إغلاق النافذة">×</button></div>
+      <p class="dialog-notice">ستُحفظ الحملة محلياً كبيانات تجريبية فقط؛ لا يتم النشر أو الإرسال.</p>
+      <label class="form-label" for="campaignName">اسم الحملة <span>*</span></label><input class="form-input" id="campaignName" name="name" required maxlength="60" placeholder="مثال: إطلاق مجموعة الشتاء">
+      <label class="form-label" for="campaignObjective">الهدف</label><select class="form-input" id="campaignObjective" name="objective"><option value="awareness">زيادة الوعي</option><option value="traffic">جذب الزيارات</option><option value="conversions">رفع التحويلات</option><option value="retention">الاحتفاظ بالعملاء</option></select>
+      <fieldset class="channel-fieldset"><legend class="form-label">القنوات التجريبية <span>*</span></legend><div class="checkbox-grid"><label><input type="checkbox" name="channels" value="instagram"> <span class="channel-mini mini-instagram">◎</span> إنستغرام</label><label><input type="checkbox" name="channels" value="email"> <span class="channel-mini mini-email">✉</span> البريد الإلكتروني</label><label><input type="checkbox" name="channels" value="tiktok"> <span class="channel-mini mini-tiktok">♪</span> تيك توك</label><label><input type="checkbox" name="channels" value="linkedin"> <span class="channel-mini mini-linkedin">in</span> لينكدإن</label></div></fieldset>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancelDialogButton">إلغاء</button><button class="button button-primary" type="submit" id="submitCampaignButton">حفظ كمسودة <span>←</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+</body>
+</html>

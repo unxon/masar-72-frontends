@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a32">
+  <meta name="description" content="شبكة الوكلاء المتخصصين — واجهة تجريبية محلية لتصفح وتنسيق الخبرات المتخصصة.">
+  <title>شبكة الوكلاء المتخصصين | مَدار</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">م</div><div><div class="brand-name">مَدار</div><div class="brand-sub">شبكة الوكلاء المتخصصين</div></div></div>
+      <div class="workspace-label">مساحة العمل</div>
+      <nav class="nav" aria-label="التنقل">
+        <a class="active" href="#catalog" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span>شبكة الوكلاء</a>
+        <a href="#activity"><span class="nav-icon" aria-hidden="true">▤</span>التنسيقات <span class="nav-count">٣</span></a>
+        <a href="#overview"><span class="nav-icon" aria-hidden="true">◷</span>نظرة عامة</a>
+      </nav>
+      <div class="side-spacer"></div>
+      <section class="workspace-card" aria-label="حالة مساحة الفريق"><strong>مساحة فريق نواة</strong><p>تعاون منظّم بين فريقك والوكلاء المتخصصين.</p><div class="progress" aria-label="استخدام المساحة 66 بالمئة"><i></i></div><div class="progress-label"><span>استخدام هذا الشهر</span><span>٦٦٪</span></div></section>
+      <div class="profile"><div class="profile-avatar" aria-hidden="true">رم</div><div><div class="profile-name">ريم المطيري</div><div class="profile-role">قائدة المنتج</div></div></div>
+      <button class="mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="sidebarNav">القائمة <span aria-hidden="true">☰</span></button>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <div class="crumb">مساحة فريق نواة <span aria-hidden="true"> / </span> <strong>شبكة الوكلاء</strong></div>
+        <div class="top-actions"><button class="icon-btn" type="button" aria-label="التنبيهات التجريبية" title="التنبيهات"><span aria-hidden="true">♧</span><i class="notification-dot"></i></button><div class="avatar-small" aria-label="الملف الشخصي: ريم المطيري">رم</div></div>
+      </header>
+
+      <section class="page-head" aria-labelledby="pageTitle">
+        <div><div class="eyebrow"><i class="live-dot" aria-hidden="true"></i> مساحة تنسيق واحدة، خبرات متعددة</div><h1 id="pageTitle">الخبرة المناسبة، في الوقت المناسب.</h1><p>اكتشف وكلاء فريقك المتخصصين وابدأ تنسيق مهمة تجريبية مع الشخص المناسب.</p></div>
+        <button class="primary-btn" type="button" id="openAssign"><span class="plus" aria-hidden="true">＋</span>تنسيق مهمة جديدة</button>
+      </section>
+
+      <section class="overview" id="overview" aria-label="مؤشرات الشبكة">
+        <article class="metric-card"><div class="metric-top"><span>وكلاء متاحون الآن</span><span class="metric-icon" aria-hidden="true">✳</span></div><div class="metric-value" id="metricAvailable">—</div><div class="metric-note"><span>من أصل ٦</span> في شبكتك</div></article>
+        <article class="metric-card"><div class="metric-top"><span>تنسيقات نشطة</span><span class="metric-icon" aria-hidden="true">⇄</span></div><div class="metric-value" id="metricActive">—</div><div class="metric-note"><span>+٢</span> مقارنة بالأسبوع الماضي</div></article>
+        <article class="metric-card"><div class="metric-top"><span>مهام مكتملة</span><span class="metric-icon" aria-hidden="true">✓</span></div><div class="metric-value" id="metricCompleted">—</div><div class="metric-note">خلال آخر ٣٠ يومًا</div></article>
+        <article class="metric-card chart-card"><div class="metric-top"><span>رضا الفريق</span><span class="metric-icon" aria-hidden="true">★</span></div><div class="metric-value" id="metricSatisfaction">—</div><div class="metric-note">معدل التقييم <span>مستقر</span></div><div class="mini-chart" aria-label="مؤشر النشاط التجريبي"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      </section>
+
+      <section id="activity" aria-labelledby="activityTitle">
+        <div class="section-head"><div><div class="section-title" id="activityTitle">على طاولة التنسيق</div><div class="section-sub">آخر المهام التي بدأها فريقك</div></div><a class="text-link" href="#catalog">عرض الشبكة ←</a></div>
+        <div class="activity-strip" id="activityList" aria-live="polite"><div class="loading">جارٍ تجهيز بيانات العرض…</div></div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+        <div class="section-head"><div><div class="section-title" id="catalogTitle">دليل الخبرات</div><div class="section-sub" id="resultsCount" aria-live="polite">وكلاء متخصصون لفريقك</div></div><button class="text-link" type="button" id="clearFilters" hidden>مسح الفلاتر</button></div>
+        <div class="catalog-toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ابحث بالاسم أو المهارة…" aria-label="ابحث في الوكلاء"></label>
+          <div class="filter-chips" id="filters" role="group" aria-label="تصفية حسب التخصص">
+            <button class="chip active" type="button" data-filter="الكل" aria-pressed="true">الكل</button>
+            <button class="chip" type="button" data-filter="تصميم" aria-pressed="false">تصميم</button>
+            <button class="chip" type="button" data-filter="تسويق" aria-pressed="false">تسويق</button>
+            <button class="chip" type="button" data-filter="تحليل" aria-pressed="false">تحليل</button>
+            <button class="chip" type="button" data-filter="برمجة" aria-pressed="false">برمجة</button>
+            <button class="chip" type="button" data-filter="أمن" aria-pressed="false">أمن</button>
+            <button class="chip" type="button" data-filter="إدارة المشاريع" aria-pressed="false">إدارة المشاريع</button>
+          </div>
+          <label class="sr-only" for="sortSelect">ترتيب الوكلاء</label><select id="sortSelect" class="sort-select" aria-label="ترتيب الوكلاء"><option value="recommended">الأنسب أولًا</option><option value="rating">الأعلى تقييمًا</option><option value="available">المتاحون أولًا</option></select>
+        </div>
+        <div class="agent-grid" id="agentGrid" aria-live="polite" aria-busy="true"><div class="loading">جارٍ تحميل الوكلاء…</div></div>
+      </section>
+
+      <aside class="demo-note" aria-label="تنويه حول البيانات التجريبية"><span class="note-icon" aria-hidden="true">ⓘ</span><span><strong>بيئة عرض تجريبية.</strong> الوكلاء والحالات والمؤشرات والمهام محاكاة محلية فقط؛ لا تُرسل مهام فعلية ولا تتصل الواجهة بخدمات أو شبكات خارجية.</span></aside>
+    </main>
+  </div>
+
+  <div class="overlay" id="assignOverlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="assignTitle" aria-describedby="assignDescription">
+      <header class="modal-head"><div><h2 id="assignTitle">تنسيق مهمة جديدة</h2><p id="assignDescription">أنشئ بطاقة تنسيق تجريبية واختر خبيرًا مناسبًا.</p></div><button class="close-btn" type="button" data-close="assignOverlay" aria-label="إغلاق">×</button></header>
+      <form class="modal-body" id="assignForm" novalidate>
+        <div class="field"><label for="taskTitle">عنوان المهمة <span aria-hidden="true">*</span></label><input id="taskTitle" name="title" maxlength="90" required placeholder="مثال: مراجعة تجربة تفعيل الحساب" autocomplete="off"><div class="hint">اكتب عنوانًا واضحًا ومختصرًا.</div></div>
+        <div class="field"><label for="agentSelect">الوكيل المتخصص <span aria-hidden="true">*</span></label><select id="agentSelect" name="agentId" required><option value="">اختر خبيرًا من الشبكة</option></select></div>
+        <div class="field"><label for="taskBrief">ملخص المهمة</label><textarea id="taskBrief" name="brief" maxlength="500" placeholder="ما النتيجة التي ترغب في الوصول إليها؟"></textarea><div class="hint">اختياري — لا تُرسل هذه المعلومات خارج هذه التجربة المحلية.</div></div>
+        <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
+        <div class="form-actions"><button class="secondary-btn" type="button" data-close="assignOverlay">إلغاء</button><button class="primary-btn" type="submit" id="submitAssignment">إضافة إلى التنسيقات <span aria-hidden="true">←</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="overlay" id="detailOverlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <header class="modal-head"><div><h2 id="detailTitle">ملف الوكيل</h2><p>معلومات التخصص والتوفر</p></div><button class="close-btn" type="button" data-close="detailOverlay" aria-label="إغلاق">×</button></header>
+      <div class="modal-body" id="detailBody"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

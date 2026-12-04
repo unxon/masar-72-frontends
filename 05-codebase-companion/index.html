@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101616">
+  <meta name="description" content="لوحة محلية تجريبية لفهم بنية المشاريع البرمجية وعلاقاتها.">
+  <title>مِسبار — مساعد فهم المشاريع</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#overview" aria-label="مسبار، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 10.5h10.5v10H7zM22.5 7h10v10h-10zM22.5 22.5h10v10h-10zM7 25h10.5v8H7z"/><path d="M17.5 15.5h5M27.5 17v5.5M17.5 28.5h5"/></svg></span>
+        <span class="brand-copy"><strong>مِسبار</strong><small>مرافق الشيفرة</small></span>
+      </a>
+      <div class="workspace-label"><span>مساحة العمل</span><button class="workspace-switch" type="button" aria-label="اختيار مساحة العمل"><span class="workspace-avatar">ن</span><span>نواة التقنية</span><span class="chevron">⌄</span></button></div>
+      <nav class="main-nav" aria-label="التنقل">
+        <a href="#overview" class="nav-item active" data-nav="overview"><span class="nav-icon">◫</span>نظرة عامة</a>
+        <a href="#files" class="nav-item" data-nav="files"><span class="nav-icon">⌘</span>مستكشف الملفات<span class="nav-count">128</span></a>
+        <a href="#map" class="nav-item" data-nav="map"><span class="nav-icon">⌘</span>خريطة الاعتماديات</a>
+        <a href="#issues" class="nav-item" data-nav="issues"><span class="nav-icon">⚑</span>الأخطاء والملاحظات<span class="nav-count alert-count">6</span></a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-caption">مشاريعك</div>
+      <button class="project-switch current-project" type="button" id="projectPicker"><span class="project-symbol">{ }</span><span class="project-text"><strong>منصة رِواق</strong><small>TypeScript · نشط</small></span><span class="project-chevron">⌄</span></button>
+      <div class="project-mini-list"><button type="button" class="mini-project"><span class="mini-dot dot-mint"></span>api-gateway <span class="mini-branch">main</span></button><button type="button" class="mini-project"><span class="mini-dot dot-blue"></span>dashboard-web <span class="mini-branch">develop</span></button></div>
+      <div class="sidebar-bottom"><div class="demo-note"><span class="demo-pulse"></span><div><strong>وضع العرض التجريبي</strong><small>بيانات محلية · لا اتصال خارجي</small></div></div><button class="help-link" type="button" id="aboutButton"><span>ⓘ</span>عن مِسبار <kbd>؟</kbd></button><div class="profile"><span class="profile-avatar">س</span><span><strong>سارة العتيبي</strong><small>مهندسة برمجيات</small></span><button class="more-button" type="button" aria-label="المزيد">···</button></div></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+        <div class="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong>منصة رِواق</strong></div>
+        <div class="top-actions"><span class="branch-chip"><span class="branch-icon">⑂</span>main <span class="branch-behind">•</span> آخر مزامنة قبل 12 د</span><button class="icon-button notification-button" type="button" aria-label="الإشعارات">♧<i></i></button><button class="run-button" id="scanButton" type="button"><span class="run-spark">✳</span>تحليل تجريبي<span class="run-shortcut">⌘ ↵</span></button></div>
+      </header>
+      <div class="page-wrap">
+        <section class="welcome-row" aria-labelledby="pageTitle">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>مساحة المشروع <span class="eyebrow-id">01 / 05</span></div><h1 id="pageTitle">افهم مشروعك <em>من الداخل.</em></h1><p class="welcome-sub">صورة مترابطة لشيفرتك، اعتمادياتها، والنقاط التي تستحق انتباهك.</p></div>
+          <div class="repo-meta"><span class="repo-avatar">r</span><div><strong>riwaq-platform</strong><small>تحديث تلقائي للمشهد <span class="fresh-dot"></span></small></div><button class="quiet-icon" type="button" aria-label="إعدادات المشروع">⚙</button></div>
+        </section>
+
+        <section class="stat-grid" aria-label="ملخص المشروع">
+          <article class="stat-card stat-files"><div class="stat-top"><span class="stat-icon">⌘</span><span class="stat-label">ملفات مفهرسة</span><span class="stat-trend">+8 هذا الأسبوع</span></div><div class="stat-number" id="fileStat">128</div><div class="stat-foot"><span>من أصل 142 ملفًا</span><div class="mini-progress"><i style="width:90%"></i></div></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-purple">ƒ</span><span class="stat-label">دوال مكتشفة</span><span class="stat-trend neutral">+12%</span></div><div class="stat-number"><span>846</span></div><div class="stat-foot"><span>في 34 وحدة برمجية</span><div class="sparkline" aria-label="منحنى نمو صاعد"><i style="height:35%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:65%"></i><i style="height:54%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:100%"></i></div></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue">⤳</span><span class="stat-label">روابط اعتماد</span><span class="stat-trend neutral">عبر 22 حزمة</span></div><div class="stat-number">1,204</div><div class="stat-foot"><span>اعتماد داخلي وخارجي</span><span class="stat-foot-icon">↗</span></div></article>
+          <article class="stat-card stat-risk"><div class="stat-top"><span class="stat-icon icon-amber">⚑</span><span class="stat-label">تحتاج مراجعة</span><span class="risk-pill">3 حرجة</span></div><div class="stat-number">06</div><div class="stat-foot"><span>2 أخطاء · 4 ملاحظات</span><button class="text-link" type="button" data-jump="issues">عرض الكل <span>←</span></button></div></article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel map-panel" id="map" aria-labelledby="mapTitle">
+            <div class="panel-heading"><div><div class="section-kicker">رؤية النظام <span class="live-tag">محاكاة</span></div><h2 id="mapTitle">خريطة الاعتماديات</h2><p>كيف تتصل الوحدات الأساسية ببعضها</p></div><button class="panel-menu" type="button" aria-label="خيارات الخريطة">···</button></div>
+            <div class="map-toolbar"><div class="map-legend"><span><i class="legend-dot dot-green"></i>وحدة أساسية</span><span><i class="legend-dot dot-lilac"></i>واجهة</span><span><i class="legend-line"></i>اعتماد</span></div><div class="map-controls"><button type="button" id="zoomOut" aria-label="تصغير">−</button><span id="zoomLevel">100%</span><button type="button" id="zoomIn" aria-label="تكبير">+</button><button type="button" id="resetMap" aria-label="إعادة ضبط">↺</button></div></div>
+            <div class="graph-stage" id="graphStage" tabindex="0" role="img" aria-label="رسم تفاعلي يوضح علاقات الاعتماد بين وحدات المشروع">
+              <svg class="graph-lines" viewBox="0 0 700 310" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#68776f" stroke-width="1.4"/></marker></defs><path d="M173 89 C226 89 236 138 289 138"/><path d="M173 89 C213 89 206 239 289 239"/><path d="M409 138 C460 138 469 82 522 82"/><path d="M409 138 C464 138 467 190 522 190"/><path d="M409 239 C466 239 468 190 522 190"/><path d="M173 239 C258 288 426 290 522 190"/><path d="M173 89 C348 20 446 24 522 82" class="dashed-link"/></svg>
+              <button class="graph-node node-app" data-node="web-app"><span class="node-icon">◈</span><strong>web-app</strong><small>واجهة المستخدم</small><span class="node-badge">18 ملفات</span></button>
+              <button class="graph-node node-auth" data-node="auth"><span class="node-icon node-lilac">⌑</span><strong>auth-service</strong><small>المصادقة</small><span class="node-badge">8 ملفات</span></button>
+              <button class="graph-node node-core" data-node="core"><span class="node-icon">◉</span><strong>core-api</strong><small>منطق الأعمال</small><span class="node-badge">24 ملفًا</span></button>
+              <button class="graph-node node-ui" data-node="ui-kit"><span class="node-icon node-lilac">▦</span><strong>ui-kit</strong><small>مكونات مشتركة</small><span class="node-badge">12 ملفًا</span></button>
+              <button class="graph-node node-db" data-node="data-layer"><span class="node-icon">◌</span><strong>data-layer</strong><small>الوصول للبيانات</small><span class="node-badge">16 ملفًا</span></button>
+              <button class="graph-node node-utils" data-node="shared-utils"><span class="node-icon">⌘</span><strong>shared-utils</strong><small>أدوات مشتركة</small><span class="node-badge">9 ملفات</span></button>
+            </div>
+            <div class="map-insight"><span class="insight-icon">✳</span><p><strong>ملاحظة بنيوية</strong> يمرّ <b>core-api</b> عبر 4 وحدات — نقطة محورية تستحق اختبارات تكامل.</p><button type="button" id="insightInfo" aria-label="تفاصيل الملاحظة">ⓘ</button></div>
+          </section>
+
+          <section class="panel health-panel" aria-labelledby="healthTitle">
+            <div class="panel-heading compact-heading"><div><div class="section-kicker">مؤشرات الصحة</div><h2 id="healthTitle">نظرة سريعة</h2></div><button class="period-select" type="button">آخر 7 أيام <span>⌄</span></button></div>
+            <div class="health-score"><div class="score-ring" aria-label="صحة المشروع 82 من 100"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-value" cx="50" cy="50" r="42"/></svg><div><strong>82</strong><small>/ 100</small></div></div><div class="score-copy"><span class="score-status"><i></i>جيد مع فرص للتحسين</span><small>ارتفع المؤشر <b>4 نقاط</b><br>من التحليل السابق</small></div></div>
+            <div class="health-list"><div class="health-item"><span class="health-name"><i class="health-dot green"></i>تغطية الاختبارات</span><strong>76%</strong><div class="health-bar"><i style="width:76%"></i></div></div><div class="health-item"><span class="health-name"><i class="health-dot purple"></i>ترابط الوحدات</span><strong>84%</strong><div class="health-bar purple-bar"><i style="width:84%"></i></div></div><div class="health-item"><span class="health-name"><i class="health-dot amber"></i>تراكم تقني</span><strong>منخفض</strong><div class="health-bar amber-bar"><i style="width:27%"></i></div></div></div>
+            <div class="health-footer"><span class="simulated-marker"><i></i>تحليل محلي توضيحي</span><button type="button" id="healthDetails">تفاصيل المؤشر <span>←</span></button></div>
+          </section>
+        </section>
+
+        <section class="panel files-panel" id="files" aria-labelledby="filesTitle">
+          <div class="panel-heading files-heading"><div><div class="section-kicker">داخل المستودع</div><h2 id="filesTitle">الملفات الأكثر نشاطًا</h2><p>مؤشر تقريبي مبني على تغييرات العرض التجريبي</p></div><button class="outline-button" type="button" id="browseAll">استكشف الملفات <span>←</span></button></div>
+          <div class="file-toolbar"><label class="search-box"><span>⌕</span><input id="fileSearch" type="search" placeholder="ابحث باسم الملف أو الوحدة…" aria-label="البحث في الملفات"><kbd>/</kbd></label><div class="filter-group" role="group" aria-label="تصفية نوع الملف"><button class="filter-button selected" type="button" data-filter="all">الكل <span>128</span></button><button class="filter-button" type="button" data-filter="ts">TypeScript <span>64</span></button><button class="filter-button" type="button" data-filter="tsx">واجهة <span>28</span></button><button class="filter-button" type="button" data-filter="test">اختبارات <span>16</span></button></div><button class="sort-button" id="sortButton" type="button">الأكثر نشاطًا <span>⌄</span></button></div>
+          <div class="table-wrap"><table class="file-table"><thead><tr><th scope="col">الملف</th><th scope="col">الوحدة</th><th scope="col">النوع</th><th scope="col">آخر تغيير</th><th scope="col">نشاط نسبي</th><th scope="col"><span class="sr-only">فتح التفاصيل</span></th></tr></thead><tbody id="fileRows"></tbody></table><div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>لم نعثر على ملفات مطابقة</strong><p>جرّب كلمة بحث أخرى أو غيّر نوع الملف.</p><button type="button" id="clearSearch">مسح البحث والفلاتر</button></div></div>
+          <div class="files-footer"><span id="resultsCount">عرض 5 من 128 ملفًا</span><button type="button" class="load-more" id="loadMore">عرض المزيد <span>↓</span></button><span class="demo-disclaimer">بيانات نموذجية وليست قراءة فعلية للمستودع</span></div>
+        </section>
+        <section class="panel issues-panel" id="issues" aria-labelledby="issuesTitle"><div class="panel-heading issues-heading"><div><div class="section-kicker">قائمة المراجعة <span class="count-soft">06 عناصر</span></div><h2 id="issuesTitle">ما يستحق انتباهك</h2><p>نقاط محاكاة لا تمثل تشخيصًا حقيقيًا للشيفرة</p></div><div class="issue-filters" role="group" aria-label="تصفية الملاحظات"><button type="button" class="issue-filter active" data-severity="all">الكل <span>6</span></button><button type="button" class="issue-filter" data-severity="high">حرج <span>3</span></button><button type="button" class="issue-filter" data-severity="medium">ملاحظة <span>3</span></button></div></div><div class="issue-list" id="issueList"></div><div class="issues-footer"><span class="simulated-marker"><i></i>ملاحظات توضيحية مولّدة محليًا</span><button type="button" id="allIssues">عرض قائمة المراجعة <span>←</span></button></div></section>
+        <footer class="page-footer"><span>مِسبار <b>·</b> تجربة واجهة مستقلة</span><span>لا يتم رفع الملفات أو الاتصال بأي خدمة <i></i></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><button class="dialog-close" type="button" aria-label="إغلاق">×</button><div id="dialogContent"></div></dialog>
+</body>
+</html>

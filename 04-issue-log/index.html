@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta name="description" content="سجل مشكلات الفريق — واجهة تجريبية محلية لتوثيق السياق والحالة والحلول.">
+  <title>سجل المشكلات | مسار</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <div class="app-shell">
+    <aside class="rail" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#main" aria-label="مسار — سجل المشكلات">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">مسار</span>
+      </a>
+      <div class="rail-label">مساحة العمل</div>
+      <nav class="primary-nav">
+        <a class="nav-item active" href="#main" aria-current="page"><span class="nav-icon icon-grid" aria-hidden="true"></span><span>سجل المشكلات</span><span class="nav-count" id="navCount">0</span></a>
+        <a class="nav-item nav-muted" href="#insights" data-local-nav><span class="nav-icon icon-pulse" aria-hidden="true"></span><span>نظرة عامة</span></a>
+      </nav>
+      <div class="rail-spacer"></div>
+      <div class="rail-note"><span class="live-dot"></span><div><strong>مساحة تجريبية</strong><small>البيانات محفوظة محليًا</small></div></div>
+      <div class="profile"><div class="avatar">م</div><div class="profile-copy"><strong>فريق المنتج</strong><small>مساحة العمل</small></div><span class="profile-menu" aria-hidden="true">•••</span></div>
+    </aside>
+
+    <main id="main" class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>مساحة العمل</span><span class="crumb-sep">/</span><strong>سجل المشكلات</strong></div>
+        <div class="top-actions"><span class="demo-pill"><span class="demo-dot"></span> بيانات تجريبية</span><button class="icon-button help-button" type="button" aria-label="معلومات عن النسخة التجريبية" title="كل البيانات محلية ومحاكاة">؟</button><div class="avatar avatar-small" aria-label="فريق المنتج">م</div></div>
+      </header>
+
+      <section class="page-content" aria-labelledby="pageTitle">
+        <div class="intro-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> مركز توثيق الفريق <span class="eyebrow-index">01.4</span></div>
+            <h1 id="pageTitle">سجل المشكلات<span class="title-period">.</span></h1>
+            <p class="intro-copy">احتفظ بالسياق، تابع الحالة، وسجّل ما تعلّمه الفريق — كي لا تبدأ المشكلة من الصفر.</p>
+          </div>
+          <button class="button button-primary" id="newIssueBtn" type="button"><span class="plus" aria-hidden="true">+</span> تسجيل مشكلة جديدة</button>
+        </div>
+
+        <section class="metrics" aria-label="ملخص المشكلات">
+          <article class="metric-card metric-total"><div class="metric-top"><span>إجمالي المشكلات</span><span class="metric-symbol">↗</span></div><div class="metric-value" id="metricTotal">—</div><div class="metric-foot">ضمن سجل الفريق</div></article>
+          <article class="metric-card"><div class="metric-top"><span>قيد المعالجة</span><span class="metric-marker marker-amber"></span></div><div class="metric-value" id="metricProgress">—</div><div class="metric-foot">تحتاج متابعة نشطة</div></article>
+          <article class="metric-card"><div class="metric-top"><span>مفتوحة</span><span class="metric-marker marker-coral"></span></div><div class="metric-value" id="metricOpen">—</div><div class="metric-foot">بانتظار بدء العمل</div></article>
+          <article class="metric-card"><div class="metric-top"><span>تم حلّها</span><span class="metric-marker marker-green"></span></div><div class="metric-value" id="metricResolved">—</div><div class="metric-foot">حلول موثّقة للرجوع إليها</div></article>
+        </section>
+
+        <section class="issues-panel" aria-labelledby="issuesHeading">
+          <div class="panel-heading">
+            <div><div class="section-kicker">المتابعة اليومية</div><h2 id="issuesHeading">المشكلات المسجّلة <span class="heading-count" id="headingCount">0</span></h2></div>
+            <div class="sort-wrap"><label for="sortSelect">ترتيب حسب</label><select id="sortSelect" aria-label="ترتيب المشكلات"><option value="updated">آخر تحديث</option><option value="priority">الأولوية</option><option value="created">الأحدث تسجيلًا</option></select></div>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="visually-hidden">ابحث في المشكلات</span><input id="searchInput" type="search" placeholder="ابحث بالعنوان أو السياق أو المالك…" autocomplete="off"><kbd>/</kbd></label>
+            <div class="filters" role="group" aria-label="تصفية حسب الحالة">
+              <button class="filter-chip selected" type="button" data-filter="all" aria-pressed="true">الكل <span id="filterAllCount">0</span></button>
+              <button class="filter-chip" type="button" data-filter="open" aria-pressed="false"><span class="filter-dot dot-open"></span>مفتوحة</button>
+              <button class="filter-chip" type="button" data-filter="in_progress" aria-pressed="false"><span class="filter-dot dot-progress"></span>قيد المعالجة</button>
+              <button class="filter-chip" type="button" data-filter="resolved" aria-pressed="false"><span class="filter-dot dot-resolved"></span>محلولة</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="issues-table">
+              <thead><tr><th scope="col">المشكلة</th><th scope="col">الحالة</th><th scope="col">الأولوية</th><th scope="col">المسؤول</th><th scope="col">آخر تحديث</th><th scope="col"><span class="visually-hidden">إجراء</span></th></tr></thead>
+              <tbody id="issueRows"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" hidden><div class="empty-art" aria-hidden="true"><span>!</span></div><h3 id="emptyTitle">لا توجد مشكلات هنا</h3><p id="emptyCopy">سجّل أول مشكلة لتوثيق سياقها ومتابعتها مع الفريق.</p><button id="emptyCreateBtn" class="button button-secondary" type="button">+ تسجيل مشكلة</button></div>
+            <div id="errorState" class="error-state" role="alert" hidden><span class="error-mark">!</span><div><strong>تعذّر تحميل السجل</strong><p id="errorCopy">تحقق من الاتصال ثم أعد المحاولة.</p></div><button id="retryBtn" class="button button-secondary" type="button">إعادة المحاولة</button></div>
+          </div>
+          <div class="panel-footer"><span id="resultsSummary">—</span><span class="local-note"><span class="lock-mark" aria-hidden="true">◈</span> تجربة محلية، لا اتصال بخدمات خارجية</span></div>
+        </section>
+        <footer class="page-footer"><span>مسار <span class="footer-sep">/</span> سجل المشكلات</span><span>وثّق اليوم، واستفد غدًا.</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="issueDialog" class="issue-dialog" aria-labelledby="dialogTitle">
+    <form id="issueForm" novalidate>
+      <div class="dialog-head"><div><div class="section-kicker" id="dialogKicker">إضافة إلى السجل</div><h2 id="dialogTitle">تسجيل مشكلة</h2></div><button class="icon-button close-dialog" type="button" aria-label="إغلاق">×</button></div>
+      <p class="dialog-intro">اكتب ما يكفي ليفهم زميلك المشكلة دون الحاجة إلى محادثة جانبية.</p>
+      <label class="field-label" for="issueTitle">عنوان المشكلة <span>*</span></label><input class="form-control" id="issueTitle" name="title" maxlength="100" required placeholder="مثال: تأخر تحديث حالة الطلب">
+      <div class="form-grid"><div><label class="field-label" for="issueStatus">الحالة</label><select class="form-control" id="issueStatus" name="status"><option value="open">مفتوحة</option><option value="in_progress">قيد المعالجة</option><option value="resolved">محلولة</option></select></div><div><label class="field-label" for="issuePriority">الأولوية</label><select class="form-control" id="issuePriority" name="priority"><option value="high">عالية</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div></div>
+      <label class="field-label" for="issueOwner">المسؤول</label><input class="form-control" id="issueOwner" name="owner" maxlength="60" placeholder="اسم الشخص أو الفريق">
+      <label class="field-label" for="issueContext">السياق والتفاصيل <span>*</span></label><textarea class="form-control" id="issueContext" name="context" rows="3" required maxlength="1000" placeholder="ما الذي حدث؟ أين يظهر؟ وما أثره على العمل؟"></textarea>
+      <label class="field-label" for="issueNotes">ملاحظات أو حلّ مجرّب</label><textarea class="form-control" id="issueNotes" name="notes" rows="2" maxlength="1000" placeholder="خطوات التحقق، ملاحظات الفريق، أو الحل عند توفره"></textarea>
+      <div class="form-error" id="formError" role="alert" hidden></div>
+      <div class="dialog-actions"><button class="button button-secondary close-dialog" type="button">إلغاء</button><button class="button button-primary" type="submit" id="saveIssueBtn">حفظ في السجل</button></div>
+      <input type="hidden" id="editingId" name="id">
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
